@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readPage, regionScope, toNoticeText, fileIdFor, applyStatus, todayKst } from '../src/youthcenter.js';
+import { readPage, regionScope, toNoticeText, fileIdFor, applyStatus, todayKst, hasMoneyAmount, collectRank } from '../src/youthcenter.js';
 
 // 가상 응답 (필드 이름은 공개 사용 사례 기반 가정 — 실제 응답 확인 후 갱신)
 const item = {
@@ -12,6 +12,7 @@ const item = {
   sprtTrgtMinAge: '19',
   sprtTrgtMaxAge: '34',
   earnMinAmt: '0',
+  earnCndSeCd: '0043002',
   earnMaxAmt: '36000000',
   addAplyQlfcCndCn: '부모와 따로 사는 무주택 독립 가구',
   aplyYmd: '20261201 ~ 20261220',
@@ -39,7 +40,11 @@ test('공고 텍스트: 값이 있는 항목만, 0원은 비움', () => {
   assert.match(text, /^정책명: \[가상\] 청년 월세 지원/);
   assert.match(text, /대상 지역\n서울/);
   assert.match(text, /지원 대상 연령\n만 19세 ~ 만 34세/);
-  assert.match(text, /소득 범위\n ~ 36,000,000원/);
+  assert.match(text, /소득 범위\n ~ 3,600만원/); // 원 단위로 들어온 값
+  // 실제 응답은 대부분 만원 단위 ("연소득 5천만 원 이하" → 5000)
+  assert.match(toNoticeText({ ...item, earnMinAmt: '2580', earnMaxAmt: '5000' }), /소득 범위\n2,580만원 ~ 5,000만원/);
+  // 소득 구분이 '기타'면 금액 칸은 무시 (지원금이 잘못 들어간 사례)
+  assert.doesNotMatch(toNoticeText({ ...item, earnCndSeCd: '0043003', earnMinAmt: '10000000', earnMaxAmt: '15000000' }), /소득 범위/);
   assert.doesNotMatch(text, /참여 제한 대상/);
   assert.equal(fileIdFor(item), 'yc-20260000000000000001');
 });
@@ -52,6 +57,22 @@ test('신청 상태: 상시·마감 코드와 신청 기간', () => {
   assert.equal(applyStatus({ aplyPrdSeCd: '0057003', aplyYmd: '20261201 ~ 20261231' }, today), 'closed');
   assert.equal(applyStatus({ aplyPrdSeCd: '0057001', aplyYmd: '' }, today), 'unknown');
   assert.match(toNoticeText({ ...item, aplyPrdSeCd: '0057002', aplyYmd: '' }), /신청 기간\n상시 모집/);
+});
+
+test('수집 우선순위: 금액 있는 서울 혜택 먼저, 참여·기반은 제외', () => {
+  assert.equal(hasMoneyAmount(item), true); // "월 최대 20만원"
+  assert.equal(hasMoneyAmount({ plcySprtCn: '월 500천원 지급' }), true);
+  assert.equal(hasMoneyAmount({ plcySprtCn: '최대 1.5억원 대출' }), true);
+  assert.equal(hasMoneyAmount({ plcySprtCn: '1:1 상담, 동아리 활동' }), false);
+
+  const national = { ...item, zipCd: ['11', '26', '27', '28', '29', '30', '31', '36', '41', '43', '44', '46', '47', '48', '50'].map((s) => `${s}110`).join(',') };
+  const noMoney = { ...item, plcySprtCn: '교육 및 상담' };
+  assert.equal(collectRank(item), 0);
+  assert.equal(collectRank(national), 1);
+  assert.equal(collectRank(noMoney), 2);
+  assert.equal(collectRank({ ...national, plcySprtCn: '교육' }), 3);
+  assert.equal(collectRank({ ...item, lclsfNm: '참여･기반' }), null);
+  assert.equal(collectRank({ ...item, lclsfNm: '일자리,참여･기반' }), 0);
 });
 
 test('한국 시간 기준 오늘', () => {
