@@ -1,6 +1,6 @@
 # 유스픽 MVP 역할 분담 (A·B·C)
 
-Nov 28, 2026 · @정인 · 원본: [mvp-roles.pdf](../mvp-roles.pdf)
+Nov 28, 2026 · @정인
 
 ## 한눈에 보기
 
