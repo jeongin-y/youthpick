@@ -48,6 +48,19 @@ test('허용되지 않은 신분 값(enrolled) → other(❓)', () => {
   assert.equal(c.field, 'other');
 });
 
+test('시뮬레이션 포함 여부와 제외 이유를 맞춘다', () => {
+  const base = { benefitType: 'cash', amount: {}, conditions: [] };
+  assert.deepEqual(
+    [normalizeBenefit({ ...base, includeInSimulation: true, excludeReason: 'loan' })].map((b) => [b.includeInSimulation, b.excludeReason])[0],
+    [true, null],
+  );
+  const loan = normalizeBenefit({ ...base, includeInSimulation: false, excludeReason: 'loan' });
+  assert.equal(loan.excludeReason, 'loan');
+  assert.equal(normalizeBenefit({ ...base, includeInSimulation: false, excludeReason: null }).excludeReason, 'no_amount');
+  // 예전 데이터(필드 없음)는 포함으로 본다
+  assert.equal(normalizeBenefit(base).includeInSimulation, true);
+});
+
 test('기여금형의 monthly는 비운다', () => {
   const b = normalizeBenefit({
     benefitType: 'contribution',
