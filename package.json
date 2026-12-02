@@ -7,8 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
+    "collect": "node --env-file-if-exists=.env scripts/collect.js",
     "extract": "node --env-file-if-exists=.env scripts/extract.js",
     "extract:dry": "node scripts/extract.js --dry-run",
+    "evaluate": "node scripts/evaluate.js",
     "demo": "node scripts/demo.js",
     "test": "node --test"
   }
