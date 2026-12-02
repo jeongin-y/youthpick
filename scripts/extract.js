@@ -79,8 +79,14 @@ async function main() {
   for (const t of batch) console.log(`  - ${t.file} (${t.text.length}자)`);
   if (todo.length > batch.length) console.log(`  … 나머지 ${todo.length - batch.length}건은 다음 실행에서 처리`);
 
-  if (DRY_RUN || batch.length === 0) return;
-  if (!process.env.OPENAI_API_KEY) {
+  // 수집 대상에서 빠져 원문 파일이 사라진 공고는 benefits.json에서도 뺀다
+  const fileIds = new Set(files.map((f) => path.basename(f, '.txt')));
+  const removed = [...byId.keys()].filter((id) => !fileIds.has(id));
+  if (removed.length) console.log(`원문이 없어져 제외할 혜택 ${removed.length}건: ${removed.join(', ')}`);
+
+  if (DRY_RUN || (batch.length === 0 && removed.length === 0)) return;
+  for (const id of removed) byId.delete(id);
+  if (batch.length > 0 && !process.env.OPENAI_API_KEY) {
     console.error('\nOPENAI_API_KEY가 없습니다. .env.example을 .env로 복사하고 키를 넣어주세요.');
     process.exitCode = 1;
     return;

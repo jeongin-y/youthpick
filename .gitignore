@@ -1,4 +1,6 @@
 node_modules/
+# API 원본 응답 (크고 매번 바뀜)
+data/source/
 .env
 .env.*
 !.env.example

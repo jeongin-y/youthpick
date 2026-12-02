@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T05:30:57.487Z",
+  "updatedAt": "2026-12-02T18:31:57.940Z",
   "benefits": [
     {
       "id": "sample-jobseeker",
@@ -235,6 +235,2171 @@
       "sourceFile": "data/raw/sample-savings.txt",
       "sourceHash": "0fa8122a3ff9a793542e93788b9d9597ffac46b4a3eeec668e969d21ef4cc51a",
       "extractedAt": "2026-11-28T05:30:57.464Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20240418005400200013",
+      "title": "미취업 청년 어학 및 자격증 응시료 지원(성북구)",
+      "agency": "서울특별시 성북구",
+      "category": "job",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 100000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "지원 대상 연령 만 19세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역 서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker"
+          ],
+          "label": "미취업자",
+          "evidence": "미취업 청년 응시료 지원 사업",
+          "evidenceVerified": false
+        },
+        {
+          "field": "status",
+          "op": "not_in",
+          "min": null,
+          "max": null,
+          "values": [
+            "employed"
+          ],
+          "label": "재직자 제외",
+          "evidence": "참여 제한 대상 취업청년",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "not_in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "타지자체 청년 제외",
+          "evidence": "참여 제한 대상 타지자체 청년",
+          "evidenceVerified": false
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "성북구 거주 미취업 청년(만 19~39세)에게 국가공인자격증 및 어학시험 응시료를 1인당 최대 10만원까지 실비 지원합니다. 상시 모집하며, 성북구청 홈페이지에서 온라인 신청 가능합니다.",
+      "documents": [
+        "미취업 청년 응시료 지원 신청페이지 참조"
+      ],
+      "applyUrl": "https://www.sb.go.kr/yeyak/contents.do?key=6602",
+      "sourceFile": "data/raw/yc-20240418005400200013.txt",
+      "sourceHash": "55b427bed18f58c3f9412123d8190f47324f12b1381a04f53c869a609d66d4f6",
+      "extractedAt": "2026-12-02T18:25:50.544Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113520",
+      "title": "공예청년 인턴십 지원사업",
+      "agency": "문화체육관광부",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 1280000,
+        "lumpSum": null,
+        "durationMonths": 6,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "미취업 청년(만 19세 이상~만 39세 이하)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker"
+          ],
+          "label": "미취업 청년",
+          "evidence": "미취업 청년(만 19세 이상~만 39세 이하)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주자",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "미취업 만 19~39세 청년이 공예 인턴으로 채용될 경우 월 128만원의 인건비 및 사회보험료 지원금을 최대 6개월까지 지급합니다. 상시 모집하며 참여자격 제한이 있으니 주의해야 합니다. 신청은 한국공예디자인문화진흥원을 통해 진행할 수 있습니다.",
+      "documents": [
+        "신분증 사본",
+        "최종학력증명서",
+        "기타 신청서 및 기관별 요구서류"
+      ],
+      "applyUrl": "https://www.kcdf.or.kr/main",
+      "sourceFile": "data/raw/yc-20260922005400113520.txt",
+      "sourceHash": "5f8fb6952fa91ee987ff5d7df35367f25288205824ae73ff4c19187ee2a9520b",
+      "extractedAt": "2026-12-02T18:25:54.785Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113526",
+      "title": "시설 퇴소청소년 자립지원수당",
+      "agency": "성평등가족부",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 500000,
+        "lumpSum": null,
+        "durationMonths": 60,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 29,
+          "values": null,
+          "label": "만 19~29세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 29세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청소년쉼터, 자립지원관 퇴소자 (최근 5년 이내)",
+          "evidence": "○ 청소년쉼터, 청소년자립지원관 퇴소일로부터 5년 이내인 자로서 다음 모두에 해당하는 경우",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "만 18세 이후 퇴소, 2021년 1월 이후 퇴소자",
+          "evidence": "- 만 18세 이후 퇴소한 자(‘21년 1월 이후 퇴소자*에 한함)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "쉼터 또는 자립지원관에서 과거 3년간 2년 이상 보호, 직전 6개월 연속 보호",
+          "evidence": "- 퇴소일(또는 사례관리일) 기준, 쉼터 입소기간 또는 청소년자립지원관 사례관리 기간을 합산하여 과거 3년 동안 2년 이상 보호받은 자(직전 6개월은 연속하여 보호받았을 것)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청소년복지심의위원회 심의·의결 시 예외",
+          "evidence": "○ 특별한 사유로 청소년복지심의위원회에서 심의.의결한 경우",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "청소년쉼터와 청소년자립지원관에서 퇴소한 만 19~29세 청소년에게 매달 50만원의 자립지원수당을 최대 5년간 지급합니다. 대상은 최근 5년 이내 퇴소자 중 자격조건을 모두 충족하는 경우입니다. 신청은 상시 가능하며, 희망자는 신청서 등 서류를 제출해야 합니다.",
+      "documents": [
+        "시설 퇴소청소년 자립지원수당 지급 신청서",
+        "자립계획서",
+        "입퇴소 확인서",
+        "신분증 사본"
+      ],
+      "applyUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001146",
+      "sourceFile": "data/raw/yc-20260922005400113526.txt",
+      "sourceHash": "c8b95c2963f00d26e1599e2a5adc200f9481f94162df42917f4e2c4e34a589f9",
+      "extractedAt": "2026-12-02T18:26:00.318Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113539",
+      "title": "고시원 등 거주청년 이주비용 패키지 지원",
+      "agency": "국토교통부",
+      "category": "housing",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 400000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "쪽방, 고시원 등 거주자",
+          "evidence": "쪽방, 고시원 등에 거주하는 주거취약계층이 공공·민간임대 주택 이주 시 이사, 생필품(40만원 실비) 지원",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가구소득 요건: 도시근로자 가구당 월평균소득 70% 이하",
+          "evidence": "전년도 도시근로자 가구당 월평균소득의 70퍼센트 이하",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "쪽방, 고시원 등에 거주하는 청년 등 주거취약계층이 공공임대 등으로 이주할 때 이사비·생필품 비용(최대 40만 원)을 실비로 지원합니다. 소득 및 거주요건을 충족하는 전국 신청자가 신청 가능합니다. 신청은 상시로 온라인 사이트에서 할 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://www.myhome.go.kr/hws/portal/main/getMgtMainPage.do",
+      "sourceFile": "data/raw/yc-20260922005400113539.txt",
+      "sourceHash": "7abf6923d4ab8cc582cb7e211485387ac95071295136d07465df3bc5de55dc50",
+      "extractedAt": "2026-12-02T18:26:03.410Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113542",
+      "title": "신생아 특례 구입·전세대출",
+      "agency": "국토교통부",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "출산 2년 내 출산가구",
+          "evidence": "대출접수일 기준 출산 2년 내 무주택 출산가구",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "무주택 가구",
+          "evidence": "대출접수일 기준 출산 2년 내 무주택 출산가구",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "부부합산 연소득 1.3억원 이하 (맞벌이 2억원 이하)",
+          "evidence": "(소득) 대출 신청일 기준 부부합산 연소득 1.3억원 이하 (단, 맞벌이 가구는 2억원 이하)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "순자산: 구입 5.11억원 이하, 전세 3.45억원 이하 ('26년 기준)",
+          "evidence": "(순자산) '26년 기준 구입: 5.11억원, 전세: 3.45억원 이하",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "구입: 주택가액 9억원 이하, 전세: 보증금 5억원(지방 4억원) 이하",
+          "evidence": "(주택가격, 보증금) 구입: 대상 주택 가액 9억원 이하, 전세: 보증금 5억원(지방 4억원 이하)",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "출산 2년 내 무주택 출산가구를 대상으로 주택 구입 또는 전세자금에 대해 최대 4억원(구입) 또는 2.4억원(전세)까지 저리로 대출 지원합니다. 소득과 순자산, 주택가격, 보증금 등도 심사 조건입니다. 신청은 상시 가능합니다.",
+      "documents": [
+        "주민등록등본",
+        "출생증명서 또는 가족관계증명서",
+        "소득 및 재산 관련 증빙서류"
+      ],
+      "applyUrl": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05021401.jsp",
+      "sourceFile": "data/raw/yc-20260922005400113542.txt",
+      "sourceHash": "178b0fcd778fd6fb02ff932edcb8e59067df1d46dbd58fd83a344d984efeada4",
+      "extractedAt": "2026-12-02T18:30:03.564Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113543",
+      "title": "식품·외식기업 청년 인턴십",
+      "agency": "농림축산식품부 농산업혁신정책실 식품산업정책관",
+      "category": "job",
+      "benefitType": "contribution",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": 3,
+        "matchRate": 0.5,
+        "matchCapMonthly": 1000000,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 34세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "식품·외식분야 청년이 식품외식기업 인턴에 참여하면 인턴기간 인건비의 50% 내에서 월 최대 100만원, 최대 3개월까지 지원합니다. 참여 청년에게 식품위생·안전 교육 등도 제공합니다. 온라인으로 상시 신청 가능합니다.",
+      "documents": [],
+      "applyUrl": "https://www.atfis.or.kr/home/intern/content.do",
+      "sourceFile": "data/raw/yc-20260922005400113543.txt",
+      "sourceHash": "23d3dfe6db32206c61d45e5c9bf3a2c8b9313f778bc7c9ea9e3c6df7d98f8cfb",
+      "extractedAt": "2026-12-02T18:26:11.195Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113544",
+      "title": "청년전용 저리대출상품 운영",
+      "agency": "국토교통부",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "지원 대상 연령 만 19세 ~ 만 34세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 50000000,
+          "values": null,
+          "label": "연소득 5,000만원 이하",
+          "evidence": "소득 범위 ~ 5,000만원",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "전세자금이 부족한 청년에게 저금리 대출을 지원합니다. 대출한도는 호당 최대 1.5억원(25세 미만 단독세대주인 경우 1.2억원)이며, 만 19~34세 연소득 5,000만원 이하 전국 청년 대상입니다. 신청은 기금 e든든 사이트 또는 은행 영업점에서 가능합니다.",
+      "documents": [
+        "신분증",
+        "소득 및 재직증명 서류",
+        "임대차계약서 사본",
+        "주민등록등본 등"
+      ],
+      "applyUrl": "https://enhuf.molit.go.kr/",
+      "sourceFile": "data/raw/yc-20260922005400113544.txt",
+      "sourceHash": "07ead0e806419838764558216f83657741ed0331a1ce3caf409c94cb330a0b0d",
+      "extractedAt": "2026-12-02T18:30:06.052Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113545",
+      "title": "청년전용 보증부 월세대출",
+      "agency": "국토교통부",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": 500000,
+        "lumpSum": 45000000,
+        "durationMonths": 25,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 34세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주자",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 50000000,
+          "values": null,
+          "label": "연소득 5,000만원 이하",
+          "evidence": "소득 범위\n ~ 5,000만원",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "임차 전용면적 60㎡ 이하 주택 거주",
+          "evidence": "임차 전용면적 60㎡ 이하 주택(60㎡ 이하 주거용 오피스텔 포함)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "보증금 6,500만원 이하, 월세 70만원 이하 주택 거주",
+          "evidence": "보증금 6.5천만원, 월세금 70만원 이하",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "전국의 만 19~34세 청년이 연 5,000만원 이하 소득 등 조건 충족 시, 전월세보증금 최대 4,500만원, 월세 월 50만원 이내(최대 24개월)까지 저리 대출이 가능합니다. 임차 주택은 60㎡ 이하, 보증금 6,500만원, 월세 70만원 이하여야 합니다. 신청은 기금e든든 홈페이지 또는 시중은행(우리, 국민, 신한, 농협, 하나)에서 가능합니다.",
+      "documents": [
+        "신분증",
+        "주민등록등본",
+        "소득확인서류",
+        "건강보험득실확인서",
+        "확정일자부 임대차(전세)계약서 사본",
+        "임차주택 건물 등기사항 전부 증명서"
+      ],
+      "applyUrl": "http://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020701.jsp",
+      "sourceFile": "data/raw/yc-20260922005400113545.txt",
+      "sourceHash": "8e9bd8c75d66d3456d40d4538d0541ad73f32e1fc98e86261a8258aa5e12f994",
+      "extractedAt": "2026-12-02T18:30:09.936Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260922005400113546",
+      "title": "청년 주택드림 디딤돌 대출",
+      "agency": "국토교통부",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 0,
+          "max": 39,
+          "values": null,
+          "label": "만 39세 이하",
+          "evidence": "지원 대상 연령\n만 세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 70000000,
+          "values": null,
+          "label": "연간 총소득 7,000만원 이하 (미혼인 경우)",
+          "evidence": "□ 소득 : 미혼인 경우 연간 총소득 7천만원, 신혼가구인 경우 대출신청인과 배우자의 합산 총소득이 연간 1억원 이하인 자",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "신혼부부: 부부 합산소득 1억원 이하",
+          "evidence": "□ 소득 : 미혼인 경우 연간 총소득 7천만원, 신혼가구인 경우 대출신청인과 배우자의 합산 총소득이 연간 1억원 이하인 자",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청년 주택드림 통장 청약 당첨 및 통장 1년 이상 가입, 1천만원 이상 납입",
+          "evidence": "청년 주택드림 통장 청약 당첨자\n입주자모집공고일 이전 보유한 청년 주택드림 통장으로 청약 당첨(당첨시 만39세 이하)되어 분양계약을 체결하고, \n아래 조건을 모두 충족하여 청년 주택드림 통장과 연계하여 디딤돌 대출을 신청하는 자 (상속, 증여, 재산분할로 주택을 취득하는 경우 불가)  \n  가. 청년 주택드림 통장 가입일(전환일)로부터 대출접수일까지 1년 이상 가입\n  나. 대출접수일 기준 1천만원 이상 납입",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "85㎡ 이하 주택(읍/면 제외 및 수도권 외 도시지역은 100㎡) 및 담보평가액 6억원 이하",
+          "evidence": "* 대상주택 : 주거 전용면적이 85㎡(수도권을 제외한 도시지역이 아닌 읍 또는 면 지역 100㎡) 이하 주택으로, 대출 접수일 현재 담보주택의 평가액이 6억원 이하인 주택",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "세대주 (민법상 성년)",
+          "evidence": "□ 세대주 : 대출접수일 현재 민법상 성년인 세대주",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "세대원 전원 무주택 (분양권·입주권 포함)",
+          "evidence": "□ 무주택 : 세대주를 포함한 세대원 전원이 무주택인 자\n  - 분양권 및 조합원 입주권도 주택 보유로 간주",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "주택도시기금 대출 및 주택담보대출(타주택) 미이용자",
+          "evidence": "□ 중복대출 금지 : 주택도시기금대출 및 은행재원 주택담보대출 미이용자 등",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "대출신청인 및 배우자 순자산 5.11억원 이하 (2026년 기준)",
+          "evidence": "□ 자산 : 대출신청인 및 배우자의 합산 순자산 가액이 통계청에서 발표하는 최근년도 가계금융복지조사의 ‘소득 5분위별 자산 및 부채현황’ 중 소득 4분위 전체가구 평균값 이하(십만원 단위에서 반올림)인 자→2026년도 기준 5.11억원",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "신용정보상 연체·부도 등 없음, 일정 신용점수 이상",
+          "evidence": "□ 신용도 : 아래 요건을 모두 충족하는 자\n  - 신용정보회사의 개인신용평가가 일정점수 이상인 경우\n  - 신청인이 한국신용정보원 “신용정보관리규약”에서 정하는 아래의 신용정보 및 해제 정보가 남아있는 경우 대출 불가능",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "청년 주택드림 통장으로 청약 당첨된 만 39세 이하 전국 청년에게 주택 구입자금을 저금리로 대출해 주는 정책입니다. 무주택, 소득·자산·신용기준, 통장 1년이상 가입, 1천만원 이상 납입 등 조건을 충족해야 하며, 대출금리는 2.4~4.15%, 최대 3~4억원(미혼/신혼)에 LTV 등 제한이 적용됩니다. 온라인(기금e든든)이나 전국 5대 은행에서 상시 신청 가능합니다.",
+      "documents": [
+        "주민등록등본(세대주, 세대원 확인용)",
+        "소득 및 재직 증빙서류",
+        "무주택 및 주택보유 확인서류",
+        "청년 주택드림 통장 관련 증빙(가입기간, 납입내역 등)",
+        "주택 매매/분양계약서",
+        "신용정보조회 동의서"
+      ],
+      "applyUrl": "https://enhuf.molit.go.kr",
+      "sourceFile": "data/raw/yc-20260922005400113546.txt",
+      "sourceHash": "74b9a775af5472cf2ca2b591052c58385b480e4c040a5d5a6ba74e9ee9220820",
+      "extractedAt": "2026-12-02T18:30:17.465Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260923005400113566",
+      "title": "청년 미래이음 대출",
+      "agency": "금융위원회",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 5000000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 34세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker",
+            "employed"
+          ],
+          "label": "미취업자 또는 취업초기 청년",
+          "evidence": "(지원대상) 사회 진입을 위한 자금이 필요한 미취업 또는 취업초기 청년*",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자",
+          "evidence": "(개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자) & [34세 이하&취·창업 1년 이내]",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "취·창업 1년 이내",
+          "evidence": "(개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자) & [34세 이하&취·창업 1년 이내]",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 19~34세의 미취업자 또는 취업초기 청년 중 저신용 또는 저소득 청년에 대해 최대 500만원의 대출(연 4.5%, 거치 6년, 상환 5년 이내)을 지원합니다. 신청은 상시 가능하며, 금융위원회 미소금융센터 홈페이지에서 접수 가능합니다.",
+      "documents": [],
+      "applyUrl": "https://www.kinfa.or.kr",
+      "sourceFile": "data/raw/yc-20260923005400113566.txt",
+      "sourceHash": "16e20ac846303686c96774fb177e17a070518dcf011cc4b93b8c638d127fe795",
+      "extractedAt": "2026-12-02T18:26:37.282Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260923005400113570",
+      "title": "유망청년창업기업 보증 지원",
+      "agency": "금융위원회",
+      "category": "job",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 17,
+          "max": 39,
+          "values": null,
+          "label": "만 17~39세",
+          "evidence": "대표자(실제경영자 포함) 연령: 만 17세 이상 만 39세 이하",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 기업",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "창업 7년 이내",
+          "evidence": "업력 요건: 창업 후 7년 이내의 유망창업기업",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 17~39세 전국 소재 창업 7년 이내의 기업 대표자를 대상으로 보증비율 상향(90~100%) 및 보증료율 감면 등 우대 금융을 지원합니다. 운전자금은 최대 30억원, 시설자금은 소요자금 범위 내로 보증이 가능합니다. 신보 영업점 방문 또는 온라인 플랫폼에서 신청할 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://www.kodit.or.kr",
+      "sourceFile": "data/raw/yc-20260923005400113570.txt",
+      "sourceHash": "e9a438385bdce50be8fdeb96fc1669bed486e61aa3ae042731c81582b2ef3392",
+      "extractedAt": "2026-12-02T18:26:40.378Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260923005400113575",
+      "title": "청년층 정책모기지 지원",
+      "agency": "금융위원회",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 120,
+          "values": null,
+          "label": "만 19~120세",
+          "evidence": "지원 대상 연령 만 19세 ~ 만 120세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 70000000,
+          "values": null,
+          "label": "연소득 7,000만원 이하",
+          "evidence": "소득 범위 ~ 7,000만원",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "전국 만 19~120세, 연소득 7,000만원 이하 청년을 대상으로 정책모기지(보금자리론)에서 40년 또는 50년의 장기 만기와 우대금리를 제공합니다. 대출 금리는 만기별로 차등 적용되며, 한도는 최대 3억 6천만원입니다. 신청은 상시 가능합니다.",
+      "documents": [],
+      "applyUrl": "https://www.hf.go.kr",
+      "sourceFile": "data/raw/yc-20260923005400113575.txt",
+      "sourceHash": "f425d465a3fa4a9bf035c98358c1b4e397b711e67c3804f4ddfdc42c731a3136",
+      "extractedAt": "2026-12-02T18:30:19.642Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260923005400113576",
+      "title": "청년 전월세 대출보증",
+      "agency": "금융위원회",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 20000000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "ㅁ대상: 연소득 7천만원 이하인 만 19~34세 무주택 청년",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "무주택 청년",
+          "evidence": "ㅁ대상: 연소득 7천만원 이하인 만 19~34세 무주택 청년",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "본인 및 배우자 합산 연소득 7,000만원 이하",
+          "evidence": "본인 및 배우자 합산 연소득 7,000만원 이하",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 19~34세 무주택 청년이 전월세 대출을 받을 때 신용보증을 지원합니다. 수도권 7억원 이하(전세), 지방 5억원 이하(전세), 보증금 1억원 이하 또는 월세 70만원 이하에 해당합니다. 대출 최대 2억원(전세), 1,200만원(월세)까지 신용보증을 제공합니다.",
+      "documents": [],
+      "applyUrl": "www.hf.go.kr",
+      "sourceFile": "data/raw/yc-20260923005400113576.txt",
+      "sourceHash": "0dd9bbab2a0ab0251e5aecaab7f2267fca284294d12b169f2a27da7c69826ba5",
+      "extractedAt": "2026-12-02T18:26:45.653Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260927005400113592",
+      "title": "청년인문교실",
+      "agency": "문화체육관광부",
+      "category": "other",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주자",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 19~39세 전국 청년을 대상으로 인문 강좌, 워크숍, 체류형 문화체험 등 다양한 인문 프로그램 참여 기회를 제공합니다. 상시 모집으로 온라인 신청이 가능합니다. 프로그램 참여를 통해 정서적 어려움 해소와 인문적 성찰의 기회를 얻을 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://youthinmun2026.kr/",
+      "sourceFile": "data/raw/yc-20260927005400113592.txt",
+      "sourceHash": "243c3430eebcae34607feb84cfca11740aeabd10c90a075e638b55d99a3fcffc",
+      "extractedAt": "2026-12-02T18:26:47.693Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260929005400113652",
+      "title": "청년어업인 어촌정착지원",
+      "agency": "해양수산부",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 1100000,
+        "lumpSum": null,
+        "durationMonths": 36,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 18,
+          "max": 40,
+          "values": null,
+          "label": "만 18~40세",
+          "evidence": "지원 대상 연령\n만 18세 ~ 만 40세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가구소득 중위소득 150% 이하",
+          "evidence": "소득 조건\n건강보험료 소득판정 기준 중위소득 150%",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "선정 제외대상 해당 시 참여 제한",
+          "evidence": "참여 제한 대상\n첨부파일(2026년 청년어촌정착지원 사업시행지침 사업) 선정 제외대상 참고",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "어촌에 정착하는 청년어업인에게 매월 최대 110만원의 정착지원금을 최장 3년간 지원하는 사업입니다. 전국 만 18~40세 청년이 참여할 수 있으며 신청서, 사업계획서 등 필요서류를 거주지 관할 시·군·구에 제출해 신청합니다.",
+      "documents": [
+        "청년어촌정착지원 사업신청서",
+        "개인정보 수집·활용·제공 동의서",
+        "사업계획서",
+        "어업 또는 양식업 면허·허가·신고 관련서류(해당분야)",
+        "어업경영체등록 확인서",
+        "가족관계증명서",
+        "사업자등록증 등"
+      ],
+      "applyUrl": "https://www.sealife.go.kr/policy/policy2.do",
+      "sourceFile": "data/raw/yc-20260929005400113652.txt",
+      "sourceHash": "b59d4bffabe23de9e47e57fed58a1f5cc51b61eb4c852a8985881d181b95c2b1",
+      "extractedAt": "2026-12-02T18:26:50.562Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260930005400113705",
+      "title": "국가인적자원개발 컨소시엄",
+      "agency": "고용노동부 직업능력정책국",
+      "category": "job",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 지원",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "employed"
+          ],
+          "label": "중소기업 재직근로자",
+          "evidence": "①중소기업 재직근로자의 직업훈련 참여 확대와",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker"
+          ],
+          "label": "채용예정자",
+          "evidence": "②채용예정자의 채용연계 직업훈련 등",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "중소기업 재직자와 채용예정자 대상으로 맞춤형 무료 교육훈련을 제공합니다. 전략산업 분야 전문인력 육성, 지역별 직업훈련 기반 조성을 위한 훈련비·운영비 지원이 포함됩니다. 상시로 신청받으며, 온라인 접수 가능합니다.",
+      "documents": [],
+      "applyUrl": "https://www.hrd4u.or.kr/champ",
+      "sourceFile": "data/raw/yc-20260930005400113705.txt",
+      "sourceHash": "7195877d3f6f5d4c86fe05eb6c8822337894e3b7a0eeb374132e9d0316a18010",
+      "extractedAt": "2026-12-02T18:26:54.817Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260930005400113719",
+      "title": "사회복지시설 돌봄보조 인력 지원",
+      "agency": "보건복지부",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 2150000,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "청년기본법상 청년(19~34세), 지자체 조례 등에 따라 청년연령 등은 다를 수 있음",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-05-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "사회복지시설에서 한시적으로 청년인턴을 채용하여 월 215만원을 지원합니다. 청년기본법상 만 19~34세 청년이 대상입니다. 신청 및 제출 서류는 시설별 채용 공고와 신청 사이트를 참고하세요.",
+      "documents": [
+        "시설별 채용 공고에 따름"
+      ],
+      "applyUrl": "https://bokji.net/",
+      "sourceFile": "data/raw/yc-20260930005400113719.txt",
+      "sourceHash": "7a722bef59c99af660cd2787aae89faccfb230d3f0bfe231710863727c9635ba",
+      "extractedAt": "2026-12-02T18:26:56.850Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20260930005400113726",
+      "title": "청년 한부모 자립 지원(추가 아동 양육비 지원)",
+      "agency": "성평등가족부",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 100000,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 25,
+          "max": 34,
+          "values": null,
+          "label": "만 25~34세 청년",
+          "evidence": "지원기준 : 소득인정액이 기준 중위소득 65% 이하인 25세 이상 34세 이하 한부모가족의 18세 미만 아동",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주자",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "중위소득 65% 이하, 한부모 가족, 18세 미만(또는 고3 12월까지는 22세 미만) 아동이 있을 것",
+          "evidence": "지원기준 : 소득인정액이 기준 중위소득 65% 이하인 25세 이상 34세 이하 한부모가족의 18세 미만 아동\n * 단, 고등학교 재학(고3 12월까지) 중인 경우 22세 미만 자녀",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가정위탁양육보조금·생계급여 등 타 급여 수급자 일부 제외",
+          "evidence": "< 지원대상에서 제외되는 가구 >\nㅇ 아동양육비, 추가 아동양육비\n  - 아동복지법에 의한 가정위탁양육보조금을 받는 경우\nㅇ ... \n  - 국민기초생활보장법에 의한 생계급여를 지원받는 경우\n  - 긴급복지지원법에 의한 생계지원을 받는 경우",
+          "evidenceVerified": false
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 25~34세 청년 한부모가구로서 기준 중위소득 65% 이하이고 18세 미만 자녀(또는 고3 12월까지 22세 미만)가 있다면, 월 10만원의 추가 아동양육비를 받을 수 있습니다. 전국 신청 가능하며, 복지로 누리집 또는 주민센터에서 연중 상시 신청할 수 있습니다.",
+      "documents": [
+        "사회복지서비스 및 급여제공 신청서",
+        "소득·재산 확인서류(임대차 계약서 등)",
+        "금융정보 등 제공동의서"
+      ],
+      "applyUrl": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001068",
+      "sourceFile": "data/raw/yc-20260930005400113726.txt",
+      "sourceHash": "2a517595e0f3723ae09a7bbf5a6877d3d037ae3aed011974e4d871077ad23658",
+      "extractedAt": "2026-12-02T18:27:00.414Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261002005400213811",
+      "title": "청년농업인 영농정착 지원사업",
+      "agency": "세종특별자치시",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 1100000,
+        "lumpSum": null,
+        "durationMonths": 36,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 40,
+          "values": null,
+          "label": "만 19~40세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 40세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주자",
+          "evidence": "대상 지역\n전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "건강보험료 중위소득 140% 미만",
+          "evidence": "소득 조건\n건강보험료 중위소득 140% 미만",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "영농 초기 청년에게 월 최대 110만원씩 3년간 영농정착지원금을 지급합니다. 추가로 최대 5억원(연 1.5% 고정금리) 사업자금 대출도 지원합니다. 신청은 홈페이지에서 상시 접수 가능합니다.",
+      "documents": [
+        "신분증",
+        "건강보험료 납부증명서 등 소득확인서류"
+      ],
+      "applyUrl": "https://www.sejong.go.kr",
+      "sourceFile": "data/raw/yc-20261002005400213811.txt",
+      "sourceHash": "897ad3be8ae0b0bd8e0d812f743f20a5dfd7edaa73f864f3e863483bbbce6548",
+      "extractedAt": "2026-12-02T18:27:03.299Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261010005400113932",
+      "title": "유연근무 확대 등 일가정 양립 기업 환경 조성",
+      "agency": "고용노동부",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 200000,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 사업장",
+          "evidence": "소속 근로자의 필요에 따라 시차출퇴근, 재택원격, 선택근무 등 유연근무 사용을 허용한 사업주를 지원",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "재택원격, 육아기 시차출퇴근은 4일 이상 활용",
+          "evidence": "재택원격, 육아기 시차출퇴근 1인당 월 20만원(4일 활용 이상)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "선택근무는 일 1시간 이상, 월 합계 6시간 이상 단축",
+          "evidence": "선택근무 1인단 월 30만원(일 1시간이상 근로시간 단축, 월 총합계 6시간 이상 단축시)",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "만12세 이하 자녀 둔 노동자는 지원금 2배",
+          "evidence": "만12세이하, 초등학교 6학년 이하의 자녀를 둔 노동자는 일반근로자 대비 2배 지원",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "사업주가 재택원격, 시차출퇴근, 선택근무 등 유연근무제를 도입하면 근로자 1인당 월 20~30만원을 지원합니다. 만12세 이하 자녀를 둔 노동자는 지원금이 2배로 지급됩니다. 자세한 신청 자격과 요건은 고용노동부 일생활균형 홈페이지에서 확인할 수 있습니다.",
+      "documents": [
+        "신청 홈페이지 확인"
+      ],
+      "applyUrl": "https://www.work24.go.kr",
+      "sourceFile": "data/raw/yc-20261010005400113932.txt",
+      "sourceHash": "2f42348f38e548d2a43b9a9ce6acc3ec964d555532efa3272b142fb154c3a19d",
+      "extractedAt": "2026-12-02T18:27:06.400Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261019005400214005",
+      "title": "2026 기후동행카드(청년할인 서비스)",
+      "agency": "교통정책과",
+      "category": "transport",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": 7000,
+        "lumpSum": null,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 39세",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 19~39세 서울 청년에게 기후동행카드 일반권 구매 시 7천원 교통비 할인을 제공합니다. 티머니카드&페이 웹사이트에서 청년인증 후 할인권을 충전할 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://pay.tmoney.co.kr/",
+      "sourceFile": "data/raw/yc-20261019005400214005.txt",
+      "sourceHash": "9510c11017be0341d6ef87866d237439f348f343f156968d6229bef1eb04b672",
+      "extractedAt": "2026-12-02T18:27:13.970Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261021005400214166",
+      "title": "2026 서울형 강소기업 육성 지원",
+      "agency": "서울특별시 경제실 경제일자리기획관 일자리정책과",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 45000000,
+        "durationMonths": 12,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주 또는 근무지",
+          "evidence": "청년 일자리창출 확대 및 일생활균형 조직문화, 복지혜택이 우수한 서울시 소재 중소기업 발굴",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 18,
+          "max": 39,
+          "values": null,
+          "label": "만 18~39세",
+          "evidence": "지원 대상 연령\n만 18세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "정규직 채용 후 12개월 만근",
+          "evidence": "소득 조건\n정규직 채용 후 12개월 만근",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청년 정규직 채용 및 12개월 만근 후 신청 가능(기업별 상이)",
+          "evidence": "추가 자격 조건\n청년 정규직 채용 및 12개월 만근 후 신청 가능(기업별 상이)",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "서울 소재 중소기업에서 만 18~39세 청년을 정규직으로 채용하여 12개월 만근 시 근무환경개선금(기업당 최대 4,500만원) 지급을 지원합니다. 신청은 상시 모집되며, 기업별로 자격조건이 상이할 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/content.do?key=2310100029",
+      "sourceFile": "data/raw/yc-20261021005400214166.txt",
+      "sourceHash": "fdf0a77a59b192bb7e111c88d0be8460f8487d9523b661f839f14882be03fafa",
+      "extractedAt": "2026-12-02T18:31:57.920Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261021005400214207",
+      "title": "2026 청년과 어르신 주거공유(한지붕세대공감)",
+      "agency": "서울특별시 주택실 주택정책관",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 1000000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "어르신과 대학(원)생이 매칭될 경우 1실당 최대 100만원까지 환경개선 공사비(도배, 장판 등)를 지원합니다. 저렴한 주거공간을 통해 주거비 부담도 완화됩니다. 신청은 매칭 후 진행됩니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/content.do?key=2310100052",
+      "sourceFile": "data/raw/yc-20261021005400214207.txt",
+      "sourceHash": "a307e9db861f1bdd625b82e7b6d79322436a7b0ffca03cd47be5e7176c6398f7",
+      "extractedAt": "2026-12-02T18:27:18.711Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261021005400214208",
+      "title": "2026 청년 월세 지원",
+      "agency": "서울특별시 주택실 주택정책관",
+      "category": "housing",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": 200000,
+        "lumpSum": null,
+        "durationMonths": 12,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "지원 대상 연령\n만 19세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가구 중위소득 150% 이하",
+          "evidence": "소득 조건\n중위소득 150% 이하",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "보증금 8천만원 이하",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "월세 60만원 이하",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "일반재산 1억3천만원 이하",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "자동차 2,500만원 미만",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "서울 거주 만 19~39세 청년에게 월 최대 20만원의 임차료를 12개월간 지원합니다. 가구 중위소득 150% 이하, 보증금·월세·재산·자동차 기준 등 추가 조건이 있습니다. 사회보장협의회 모집공고를 참고해 신청 사이트에서 접수 가능합니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/content.do?key=2310100046",
+      "sourceFile": "data/raw/yc-20261021005400214208.txt",
+      "sourceHash": "e0d38a352628e64668a2dd5c49e9047045e26ee5942a200f7e4d534b72d1b565",
+      "extractedAt": "2026-12-02T18:27:22.692Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261021005400214210",
+      "title": "2026 가족돌봄청년을 위한 사회서비스 지원",
+      "agency": "서울특별시 복지실 복지기획관 복지정책과",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 300000,
+        "lumpSum": null,
+        "durationMonths": 9,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 9,
+          "max": 39,
+          "values": null,
+          "label": "만 9~39세",
+          "evidence": "지원 대상 연령\n만 9세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "장애, 신체 및 정신의 질병 등으로 도움이 필요한 가족을 돌보는 청년",
+          "evidence": "장애, 신체 및 정신의 질병 등으로 도움이 필요한 가족을 돌보고 있는 9세~39세 이하의 가족돌봄청년",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가구 중위소득 150% 이하",
+          "evidence": "소득 조건\n중위소득 150% 이하",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-04-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "가족돌봄청년에게 월 30~40만원의 자기돌봄비를 2026년 4월 1일부터 12월 31일까지 지급합니다. 대상은 서울에 거주하며 만 9~39세로, 장애나 질병 등 도움이 필요한 가족을 돌보고 있는 가구 중위소득 150% 이하인 청년입니다. 시·자치구·복지재단 협력을 통해 신청받으며, 신청 및 자세한 사항은 서울시 청년포털에서 확인할 수 있습니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/youthConts.do?key=2310100065&sc_pbancSeCd=103&sc_bbsStngSn=0&sc_bbsCtgrySn=0&sc_qnaCtgryCd=001&sc_faqCtgryCd=016",
+      "sourceFile": "data/raw/yc-20261021005400214210.txt",
+      "sourceHash": "2addd0fb86d0cd531587cf112015618728d4c7d32dca82e91ed7196393284250",
+      "extractedAt": "2026-12-02T18:27:25.892Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261023005400214275",
+      "title": "2026 서울청년문화패스 지원",
+      "agency": "서울특별시 문화본부 문화정책과",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 200000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 21,
+          "max": 23,
+          "values": null,
+          "label": "만 21~23세",
+          "evidence": "지원 대상 연령\n만 21세 ~ 만 23세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "기준 중위소득 150% 이하",
+          "evidence": "소득 조건\n기준 중위소득 150% 이하",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "만 21~23세 서울 거주 청년에게 공연 및 전시 관람용 20만원 상당의 문화이용권(카드)을 일시 지급합니다. 청년몽땅정보통(youth.seoul.go.kr)에서 온라인 신청이 가능합니다. 신청 시 중위소득 150% 이하 조건이 적용됩니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/youthConts.do?key=2310200023&sc_pbancSeCd=005&sc_bbsStngSn=2212200001&sc_bbsCtgrySn=2310200005&sc_qnaCtgryCd=&sc_faqCtgryCd=002",
+      "sourceFile": "data/raw/yc-20261023005400214275.txt",
+      "sourceHash": "977b2268ef4640915d11a74f504149df4b3763a1c59137f33c279d8b3098ce78",
+      "extractedAt": "2026-12-02T18:27:28.244Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261023005400214281",
+      "title": "2026 자립준비청년 자립수당 지원",
+      "agency": "서울특별시 여성가족실 아동담당관",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": 500000,
+        "lumpSum": null,
+        "durationMonths": 60,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "대상 지역\n서울",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 15,
+          "max": 24,
+          "values": null,
+          "label": "만 15~24세",
+          "evidence": "지원 대상 연령\n만 15세 ~ 만 24세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "보호종료일 기준 2년 이상 연속 보호자",
+          "evidence": "보호종료일을 기준으로, 과거 2년 이상 연속하여 보호를 받은 자",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-12-31",
+        "always": false
+      },
+      "summary": "만 15~24세 서울 거주 자립준비청년 가운데 보호종료일 기준 2년 이상 연속하여 보호를 받은 자에게 월 50만원씩 최대 60개월 지원합니다. 신청은 개인이 하고, 자치구 거주지 확인 후 급여결정이 통지됩니다.",
+      "documents": [],
+      "applyUrl": "https://youth.seoul.go.kr/content.do?key=2310100063",
+      "sourceFile": "data/raw/yc-20261023005400214281.txt",
+      "sourceHash": "f503bb047a3ec6c860991bb87b8310da238834300b5a8b902559e3e1b6651ebb",
+      "extractedAt": "2026-12-02T18:27:31.125Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261023005400214330",
+      "title": "대학생 벤처동아리 육성 지원",
+      "agency": "전남광주통합특별시 경제국 미래창업수도과",
+      "category": "job",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 1500000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 대상",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "student"
+          ],
+          "label": "대학생 재학 중",
+          "evidence": "도내 8개 대학 재학생",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "도내 8개 대학 재학생이 우수 창업 아이템 사업화(동아리) 시 기본지원금 150만원을 지원합니다. 상시 모집이며, 사업계획서와 교부신청서 접수 후 대학 산학협력단에서 대상자를 확정합니다.",
+      "documents": [
+        "동아리 운영계획서"
+      ],
+      "applyUrl": "https://www.jeonnam-gwangju.go.kr/",
+      "sourceFile": "data/raw/yc-20261023005400214330.txt",
+      "sourceHash": "a18cdc7ea543a1e0e698d4c6cb84dbdd85edacf7b970fb879b20c1276c8968e5",
+      "extractedAt": "2026-12-02T18:27:33.123Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261025005400214388",
+      "title": "K-Art 청년 창작자 지원",
+      "agency": "전남광주통합특별시 문화도시예술본부 문화예술과",
+      "category": "other",
+      "benefitType": "cash",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 9000000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 1,
+          "max": 39,
+          "values": null,
+          "label": "만 1~39세",
+          "evidence": "지원 대상 연령 만 1세 ~ 만 39세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "대상 지역 전국",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "예술, 창작 활동가",
+          "evidence": "특화분야 : 예술, 창작",
+          "evidenceVerified": true
+        },
+        {
+          "field": "status",
+          "op": "not_in",
+          "min": null,
+          "max": null,
+          "values": [
+            "student"
+          ],
+          "label": "대학교 재학생 및 휴학생 제외",
+          "evidence": "참여 제한 대상 대학교 재학생 및 휴학생",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "만 1~39세 전국 청년 예술인이 순수예술 창작 활동을 할 경우 900만원 창작지원금이 일시 지급됩니다. 대학교 재학생 및 휴학생은 제외됩니다. 신청은 국가문화예술지원시스템에서 온라인으로 할 수 있습니다.",
+      "documents": [
+        "2025년 활동실적",
+        "청년 예술인 창작 여건 조사 응답 완료증",
+        "주민등록등본"
+      ],
+      "applyUrl": "https://www.ncas.or.kr",
+      "sourceFile": "data/raw/yc-20261025005400214388.txt",
+      "sourceHash": "502d47412ebb84949a2fa5364f72ee2e58655c62549f8498f9d334c0f3b51f8f",
+      "extractedAt": "2026-12-02T18:27:35.440Z",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "yc-20261025005400214392",
+      "title": "청년 자살시도자 치료비 지원",
+      "agency": "전남광주통합특별시 시민건강국 건강증진과",
+      "category": "other",
+      "benefitType": "expense_reduction",
+      "amount": {
+        "monthly": null,
+        "lumpSum": 1000000,
+        "durationMonths": null,
+        "matchRate": null,
+        "matchCapMonthly": null,
+        "depositCapMonthly": null
+      },
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "전국"
+          ],
+          "label": "전국 거주",
+          "evidence": "전국 응급의료기관에 자살시도로 내원한 자에게 지역 정신건강복지센터 사례관리 서비스 및 자살 시도로 인한 신체 손상치료비, 입원·외래 치료비 지원",
+          "evidenceVerified": true
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 15,
+          "max": 34,
+          "values": null,
+          "label": "만 15~34세",
+          "evidence": "지원 대상 연령 만 15세 ~ 만 34세",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "기초정신건강복지센터 사례관리 서비스 동의자",
+          "evidence": "본인 거주지의 기초정신건강복지센터 사례관리 서비스에 동의 한 자에 해당",
+          "evidenceVerified": true
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "자살시도로 응급의료기관 내원",
+          "evidence": "전국 응급의료기관에 자살시도로 내원한 자에게 지역 정신건강복지센터 사례관리 서비스 및 자살 시도로 인한 신체 손상치료비, 입원·외래 치료비 지원",
+          "evidenceVerified": true
+        }
+      ],
+      "period": {
+        "start": null,
+        "end": null,
+        "always": true
+      },
+      "summary": "자살시도로 응급의료기관을 방문한 만 15~34세 청년을 위해 연간 100만원 한도로 치료비를 지원합니다. 치료비 지원을 받으려면 본인 거주지 기초정신건강복지센터 사례관리 서비스에 동의해야 합니다. 치료비 지원 신청과 대상자 등록 등은 기초정신건강복지센터에서 처리됩니다.",
+      "documents": [
+        "치료비 지원 신청서",
+        "주민등록증 사본 등 본인인증 가능한 서류",
+        "개인정보동의서",
+        "진단서 또는 소견서",
+        "진료비 영수증 및 계산서",
+        "본인명의통장사본"
+      ],
+      "applyUrl": "https://jeonnam-gwangju.go.kr",
+      "sourceFile": "data/raw/yc-20261025005400214392.txt",
+      "sourceHash": "c5d6db23485532ea7eef7681d9c22e6284bdc49732cc6a87195edcd2b24e4898",
+      "extractedAt": "2026-12-02T18:27:38.771Z",
       "model": "gpt-4.1"
     }
   ]
