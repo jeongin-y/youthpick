@@ -165,7 +165,7 @@ export function toIcs(benefits, { today, now = new Date(), linkOf = () => null }
   const stamp = icsStamp(now);
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//youthpick//calendar//KO',
-    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:유스픽 관심 혜택', 'X-WR-TIMEZONE:Asia/Seoul',
+    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:YoungLeap 관심 혜택', 'X-WR-TIMEZONE:Asia/Seoul',
   ];
   const included = [];
   for (const { benefit, start, end } of groupBenefits(benefits, day).dated) {

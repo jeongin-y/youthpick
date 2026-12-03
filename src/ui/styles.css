@@ -1,4 +1,4 @@
-:root{--ink:#14141c;--sub:#4b4d5c;--mute:#646676;--line:#e6e6ee;--brand:#5b4ff0;--base:#7d7f8c;--soft:#f4f2ff}
+:root{--ink:#14141c;--sub:#4b4d5c;--mute:#646676;--line:#e6e6ee;--brand:#0a8058;--base:#7d7f8c;--soft:#eefaf4}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{font-family:'Pretendard',-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
@@ -7,6 +7,7 @@ button,input,select{font:inherit;color:inherit}
 
 header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;height:58px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+.logo .leaf,.leaf{color:var(--brand)}
 nav{display:flex;gap:4px}
 nav a{padding:7px 14px;border-radius:99px;color:var(--sub);text-decoration:none;font-weight:600;font-size:14px}
 nav a[aria-current]{background:var(--ink);color:#fff}
@@ -21,7 +22,7 @@ h3{font-size:18px;margin-top:10px}
 
 #progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;margin-top:14px}
 #progress li{border-top:4px solid var(--line);padding-top:6px;font-size:12.5px;color:var(--mute)}
-#progress li.done{border-color:#bdb6fa}
+#progress li.done{border-color:#9ad9bd}
 #progress li[aria-current]{border-color:var(--brand);color:var(--ink);font-weight:700}
 
 .field{display:block;margin-top:18px;font-size:14px;font-weight:700}
@@ -29,7 +30,7 @@ h3{font-size:18px;margin-top:10px}
 .unit{display:flex;align-items:center;gap:10px;color:var(--mute)}
 .unit input{flex:1;color:var(--ink)}
 .unit input{margin-top:6px}
-input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(91,79,240,.45);outline-offset:2px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(10,128,88,.45);outline-offset:2px}
 
 button{height:52px;padding:0 20px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-weight:700;cursor:pointer}
 button.primary{flex:1;background:var(--ink);border-color:var(--ink);color:#fff}
