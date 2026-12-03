@@ -5,7 +5,8 @@
 ## 구조
 
 ```
-[매일 수집]  data/raw/*.txt (공고 원문)
+[매일 수집]  scripts/collect.js (온통청년 API → 서울·전국 정책만)
+               → data/raw/*.txt (공고 원문)
                → scripts/extract.js (OpenAI로 자격조건 구조화, 바뀐 공고만)
                → data/benefits.json
 [사용자 화면] benefits.json → src/eligibility.js (✅/❌/❓ 판별, 규칙 기반)
@@ -22,9 +23,13 @@ Node.js 22 이상, 외부 패키지 없음.
 ```bash
 npm start              # 화면 실행 → http://localhost:5173/app.html
 npm test              # 판별·시뮬레이션 테스트
-npm run demo          # 페르소나 A로 판별 + 시뮬레이션 출력
+npm run demo          # 페르소나 A로 판별 + 시뮬레이션 출력 (샘플 데이터, 항상 50→36개월)
+npm run demo -- --real  # 같은 계산을 실제 수집 데이터(benefits.json)로
+npm run collect -- --inspect   # 온통청년 API 응답 필드 확인 (저장 안 함)
+npm run collect -- --limit 30  # 서울·전국 정책을 data/raw/yc-*.txt 로 저장
 npm run extract:dry   # 어떤 공고가 API로 처리될지 확인 (호출 없음)
 npm run extract       # 실제 구조화 (.env 필요)
+npm run evaluate      # 정답 라벨(data/labels.json)과 비교해 정확도 출력 → docs/labeling.md
 ```
 
 `.env.example`을 `.env`로 복사하고 `OPENAI_API_KEY`를 넣으세요. `.env`는 커밋되지 않습니다.
