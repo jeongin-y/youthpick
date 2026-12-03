@@ -35,6 +35,20 @@ test('표기만 다른 조건은 같은 것으로 본다 (서울특별시=서울
   assert.equal(compareConditions(g, p).matched, 2);
 });
 
+test('"지역: 전국"은 조건으로 세지 않는다', () => {
+  const age = { field: 'age', op: 'range', min: 19, max: 34, values: null, label: '만 19~34세', evidence: '' };
+  const nationwide = { field: 'region', op: 'in', min: null, max: null, values: ['전국'], label: '전국', evidence: '' };
+  const r = compareConditions([age], [age, nationwide]);
+  assert.equal(r.pred, 1);
+  assert.equal(r.extra.length, 0);
+});
+
+test('정답에 금액·기간이 없으면 비교하지 않는다', () => {
+  const gold = { id: 'x', title: 'x', conditions: [] };
+  const pred = { id: 'x', title: 'x', conditions: [], benefitType: 'cash', amount: { monthly: 1 }, period: { always: true } };
+  assert.equal(evaluate([gold], [pred]).summary.fieldMismatches, 0);
+});
+
 test('추출 안 된 라벨은 따로 센다', () => {
   const { summary } = evaluate(gold, []);
   assert.equal(summary.extracted, 0);

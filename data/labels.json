@@ -1,5 +1,5 @@
 {
-  "note": "사람이 직접 만든 정답 라벨. AI 추출 결과와 비교해 정확도를 잰다 (npm run evaluate). 실제 공고 30건까지 늘려간다. 작성법은 docs/labeling.md",
+  "note": "사람이 직접 만든 정답 라벨. AI 추출 결과와 비교해 정확도를 잰다 (npm run evaluate). 실제 공고 30건은 조건만 라벨링했다. 원문에 없는 조건은 채점에서 빼고 offSourceConditions에 적었다. 원본 작성지: data/labels-worksheet.md",
   "benefits": [
     {
       "id": "sample-jobseeker",
@@ -217,6 +217,1373 @@
         "소득금액증명원"
       ],
       "applyUrl": null
+    },
+    {
+      "id": "yc-20240418005400200013",
+      "title": "미취업 청년 어학 및 자격증 응시료 지원(성북구)",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "서울특별시 성북구"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "성북구 거주 청년 (타지자체 청년 제외)",
+          "evidence": "취업청년, 타지자체 청년"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "만 19세 ~ 만 39세"
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker"
+          ],
+          "label": "미취업 (취업청년 제외)",
+          "evidence": "취업청년, 타지자체 청년"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "2026.1.1. 이후 국가공인자격증 또는 어학시험 응시",
+          "evidence": "2026.1.1. 이후 응시한 국가공인자격증 및 어학시험 응시료(1인당 10만원 한도 실비지원)"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113520",
+      "title": "공예청년 인턴십 지원사업",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "만 19세 ~ 만 39세"
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "jobseeker"
+          ],
+          "label": "미취업 청년",
+          "evidence": "(지원대상) 미취업 청년(만 19세 이상~만 39세 이하)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "공예분야 참여기관에 인턴으로 채용",
+          "evidence": "청년공예인력의 공예기술·매개 분야에 대한 일 경험 기회 부족, 공예청년 인턴십을 통한 공예분야 업무경험 제공 및 공예분야 일자리 창출"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "기관 대표·직원·사업주와 혈족·인척 관계 아님",
+          "evidence": "· 기관 대표·직원과 혈족관계에 있는 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "최근 1년간 해당 기관 취업 이력 없음",
+          "evidence": "· 신청일 기준 최근 1년간 해당 기관에 취업 사실(4대보험 가입이력)이 있는 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "채용일 기준 사업자등록·타 기관 4대보험 직장가입자 아님",
+          "evidence": "· 채용일 기준 사업자등록 또는 타 기관 4대보험 직장가입자로 가입 되어있는 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "지원제외 직무(단순 사무·유통·경리·회계)로 채용되지 않음",
+          "evidence": "※ 지원제외 직무 : 단순 사무 및 단순 유통(도매) 업무, 경리, 회계 등"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113526",
+      "title": "시설 퇴소청소년 자립지원수당",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 29,
+          "values": null,
+          "label": "만 19~29세",
+          "evidence": "만 19세 ~ 만 29세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청소년쉼터·자립지원관 퇴소 후 5년 이내",
+          "evidence": "○ 청소년쉼터, 청소년자립지원관 퇴소일로부터 5년 이내인 자로서 다음 모두에 해당하는 경우"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "만 18세 이후 퇴소 (2021년 1월 이후 퇴소자)",
+          "evidence": "- 만 18세 이후 퇴소한 자(‘21년 1월 이후 퇴소자*에 한함)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "과거 3년 중 2년 이상 보호 (직전 6개월 연속)",
+          "evidence": "- 퇴소일(또는 사례관리일) 기준, 쉼터 입소기간 또는 청소년자립지원관 사례관리 기간을 합산하여 과거 3년 동안 2년 이상 보호받은 자(직전 6개월은 연속하여 보호받았을 것)"
+        }
+      ],
+      "notes": [
+        "위 요건 미충족이어도 청소년복지심의위원회 심의·의결 시 대상 가능"
+      ],
+      "offSourceConditions": []
+    },
+    {
+      "id": "yc-20260922005400113539",
+      "title": "고시원 등 거주청년 이주비용 패키지 지원",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "쪽방·고시원 등 거주 주거취약계층",
+          "evidence": "쪽방, 고시원 등에 거주하는 주거취약계층이 공공·민간임대 주택 이주 시 이사, 생필품(40만원 실비) 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "공공·민간임대주택으로 이주",
+          "evidence": "쪽방, 고시원 등에 거주하는 주거취약계층이 공공·민간임대 주택 이주 시 이사, 생필품(40만원 실비) 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "도시근로자 가구당 월평균소득 70% 이하",
+          "evidence": "전년도 도시근로자 가구당 월평균소득의 70퍼센트 이하"
+        }
+      ],
+      "offSourceConditions": [
+        "쪽방·고시원·여인숙·비닐하우스·노숙인시설 등에 3개월 이상 거주",
+        "무주택세대구성원, 자산기준 충족"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113542",
+      "title": "신생아 특례 구입·전세대출",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "출산 2년 이내 출산가구",
+          "evidence": "□ 대출대상자 : 대출접수일 기준 출산 2년 내 무주택 출산가구"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "무주택",
+          "evidence": "□ 대출대상자 : 대출접수일 기준 출산 2년 내 무주택 출산가구"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "부부합산 연소득 1.3억원 이하 (맞벌이 2억원 이하)",
+          "evidence": "ㅇ (소득) 대출 신청일 기준 부부합산 연소득 1.3억원 이하 (단, 맞벌이 가구는 2억원 이하)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "순자산 구입 5.11억원 / 전세 3.45억원 이하",
+          "evidence": "ㅇ (순자산) '26년 기준 구입: 5.11억원, 전세: 3.45억원 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "주택가액 9억원 이하 / 전세보증금 5억원(지방 4억원) 이하",
+          "evidence": "ㅇ (주택가격, 보증금) 구입: 대상 주택 가액 9억원 이하, 전세: 보증금 5억원(지방 4억원 이하)"
+        }
+      ],
+      "offSourceConditions": [
+        "입양 포함, 2023.1.1. 이후 출생아부터",
+        "구입자금은 1주택 세대주도 대환대출로 가능"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113543",
+      "title": "식품·외식기업 청년 인턴십",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "식품·외식분야 취업희망 청년",
+          "evidence": "식품·외식분야 청년 취업희망자 및 식품외식기업 대상으로 우수인재 유입 및 식품분야 청년일자리 창출 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "참여 식품·외식기업에 인턴으로 채용",
+          "evidence": "인턴기간 연수비 총액의 일정 부분(약 50% 수준)을 기업과 매칭지원(1인당 월 100만원, 최대 3개월 한도), 인턴십 참여자 대상 식품위생 및 식품안전 교육 등 제공으로 실무 역량 강화"
+        }
+      ],
+      "offSourceConditions": [
+        "미취업 청년",
+        "4대보험 가입 필수",
+        "채용기업은 인턴 채용인원 50% 이상 정규직 전환 예정 기업"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113544",
+      "title": "청년전용 저리대출상품 운영",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 50000000,
+          "values": null,
+          "label": "연소득 5,000만원 이하",
+          "evidence": "~ 5,000만원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "임차 전용면적 85㎡ 이하 주택(오피스텔·협약기관 기숙사 포함)",
+          "evidence": "○ 임차 전용면적: 임차 전용면적 85㎡ 이하 주택(주거용 오피스텔 포함) 및 채권양도협약기관 소유의 기숙사(호수가 구분되어 있고 전입신고가 가능한 경우에 한함)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "만 25세 미만 단독세대주는 60㎡ 이하 주택",
+          "evidence": "(단, 만25세미만 단독세대주인 경우 60㎡ 이하 주택)"
+        }
+      ],
+      "offSourceConditions": [
+        "연소득은 부부합산",
+        "무주택 세대주(예비 세대주 포함), 세대원 전원 무주택",
+        "부부합산 순자산 3.45억원 이하 (2026년 기준)",
+        "임차보증금 3억원 이하"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113545",
+      "title": "청년전용 보증부 월세대출",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 50000000,
+          "values": null,
+          "label": "연소득 5,000만원 이하",
+          "evidence": "~ 5,000만원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "임차 전용면적 60㎡ 이하 주택(오피스텔 포함)",
+          "evidence": "○ 임차 전용면적 60㎡ 이하 주택(60㎡ 이하 주거용 오피스텔 포함)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "보증금 6,500만원 이하, 월세 70만원 이하",
+          "evidence": "○ 보증금 6.5천만원, 월세금 70만원 이하"
+        }
+      ],
+      "offSourceConditions": [
+        "연소득은 부부합산",
+        "무주택 단독세대주(예비 세대주 포함)",
+        "부부합산 순자산 3.45억원 이하 (2026년 기준)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260922005400113546",
+      "title": "청년 주택드림 디딤돌 대출",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청년 주택드림 통장으로 청약 당첨, 분양계약 체결",
+          "evidence": "□ 청년 주택드림 통장 청약 당첨자"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": null,
+          "max": 39,
+          "values": null,
+          "label": "당첨 시 만 39세 이하",
+          "evidence": "입주자모집공고일 이전 보유한 청년 주택드림 통장으로 청약 당첨(당첨시 만39세 이하)되어 분양계약을 체결하고,"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "통장 1년 이상 가입",
+          "evidence": "가. 청년 주택드림 통장 가입일(전환일)로부터 대출접수일까지 1년 이상 가입"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "대출접수일 기준 1천만원 이상 납입",
+          "evidence": "나. 대출접수일 기준 1천만원 이상 납입"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "민법상 성년인 세대주",
+          "evidence": "□ 세대주 : 대출접수일 현재 민법상 성년인 세대주"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "세대원 전원 무주택 (분양권·입주권 포함)",
+          "evidence": "□ 무주택 : 세대주를 포함한 세대원 전원이 무주택인 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "미혼 연 7천만원 / 신혼 부부합산 연 1억원 이하",
+          "evidence": "□ 소득 : 미혼인 경우 연간 총소득 7천만원, 신혼가구인 경우 대출신청인과 배우자의 합산 총소득이 연간 1억원 이하인 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "신청인+배우자 합산 순자산 5.11억원 이하",
+          "evidence": "□ 자산 : 대출신청인 및 배우자의 합산 순자산 가액이 통계청에서 발표하는 최근년도 가계금융복지조사의 ‘소득 5분위별 자산 및 부채현황’ 중 소득 4분위 전체가구 평균값 이하(십만원 단위에서 반올림)인 자→2026년도 기준 5.11억원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "대상주택 전용 85㎡(읍·면 100㎡) 이하, 평가액 6억원 이하",
+          "evidence": "* 대상주택 : 주거 전용면적이 85㎡(수도권을 제외한 도시지역이 아닌 읍 또는 면 지역 100㎡) 이하 주택으로, 대출 접수일 현재 담보주택의 평가액이 6억원 이하인 주택"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "기금대출·타 주택담보대출 이용 중 아님",
+          "evidence": "□ 중복대출 금지 : 주택도시기금대출 및 은행재원 주택담보대출 미이용자 등"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "신용 요건 충족",
+          "evidence": "□ 신용도 : 아래 요건을 모두 충족하는 자"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "상속·증여·재산분할로 취득하는 경우 아님",
+          "evidence": "아래 조건을 모두 충족하여 청년 주택드림 통장과 연계하여 디딤돌 대출을 신청하는 자 (상속, 증여, 재산분할로 주택을 취득하는 경우 불가)"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260923005400113566",
+      "title": "청년 미래이음 대출",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "미취업 또는 취·창업 1년 이내",
+          "evidence": "* (개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자) & [34세 이하&취·창업 1년 이내]"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격",
+          "evidence": "* (개인신용평점 하위 20% 이하 또는 차상위계층 이하 또는 근로장려금 신청자격 대상자) & [34세 이하&취·창업 1년 이내]"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260923005400113570",
+      "title": "유망청년창업기업 보증 지원",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 17,
+          "max": 39,
+          "values": null,
+          "label": "대표자 만 17~39세",
+          "evidence": "만 17세 ~ 만 39세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "창업 후 7년 이내 기업",
+          "evidence": "ㅇ 업력 요건: 창업 후 7년 이내의 유망창업기업"
+        }
+      ],
+      "notes": [
+        "신보 보증 심사 통과는 신청 절차라 조건에서 뺌"
+      ],
+      "offSourceConditions": []
+    },
+    {
+      "id": "yc-20260923005400113575",
+      "title": "청년층 정책모기지 지원",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "40년 만기 만 40세 미만 / 50년 만기 만 35세 미만",
+          "evidence": "ㅁ (만기) 40년(만 40세 미만) / 50년(만35세 미만) (일반 : 10, 15, 20, 30년)"
+        },
+        {
+          "field": "income",
+          "op": "range",
+          "min": null,
+          "max": 70000000,
+          "values": null,
+          "label": "연소득 7,000만원 이하",
+          "evidence": "~ 7,000만원"
+        }
+      ],
+      "offSourceConditions": [
+        "연소득은 부부합산",
+        "담보주택 가격 6억원 이하",
+        "민법상 성년, CB점수 271점 이상·신용정보 제한사유 없음",
+        "무주택 또는 1주택(기존 주택 3년 내 처분)"
+      ],
+      "notes": [
+        "원문 연령칸(만 19~120세)은 만기 조건과 불일치"
+      ]
+    },
+    {
+      "id": "yc-20260923005400113576",
+      "title": "청년 전월세 대출보증",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "무주택",
+          "evidence": "ㅁ대상: 연소득 7천만원 이하인 만 19~34세 무주택 청년"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "본인+배우자 합산 연소득 7,000만원 이하",
+          "evidence": "본인 및 배우자 합산 연소득 7,000만원 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "전세: 보증금 수도권 7억원, 지방 5억원 이하",
+          "evidence": "ㅇ (전세) 보증금 수도권 7억원 이하, 지방 5억원 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "월세: 보증금 1억원 이하 및 월세 70만원 이하",
+          "evidence": "ㅇ (월세) 보증금 1억원 이하 및 월세 70만원 이하"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260927005400113592",
+      "title": "청년인문교실",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "만 19세 ~ 만 39세"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20260929005400113652",
+      "title": "청년어업인 어촌정착지원",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 18,
+          "max": 40,
+          "values": null,
+          "label": "만 18~40세",
+          "evidence": "만 18세 ~ 만 40세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청년어업인 또는 어업 창업 예정자",
+          "evidence": "사업 신청자격과 요건을 갖춘 청년어업인은 신청서와 사업계획서를 작성하여"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "건강보험료 기준 중위소득 150% 이하",
+          "evidence": "건강보험료 소득판정 기준 중위소득 150%"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "사업시행지침 선정 제외대상 아님",
+          "evidence": "첨부파일(2026년 청년어촌정착지원 사업시행지침 사업) 선정 제외대상 참고"
+        }
+      ],
+      "offSourceConditions": [
+        "해수부 기준 연령은 만 40세 미만",
+        "수산업경영 경력 3년 이하"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20260930005400113705",
+      "title": "국가인적자원개발 컨소시엄",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "중소기업 재직근로자 또는 채용예정자",
+          "evidence": "①중소기업 재직근로자의 직업훈련 참여 확대와 ②채용예정자의 채용연계 직업훈련 등을 위하여"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "컨소시엄 협약(참여)기업 소속 (기업 대상 사업)",
+          "evidence": "협약(참여)기업 지원"
+        }
+      ],
+      "notes": [
+        "연령·소득 요건 원문에 없음"
+      ],
+      "offSourceConditions": []
+    },
+    {
+      "id": "yc-20260930005400113719",
+      "title": "사회복지시설 돌봄보조 인력 지원",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 34,
+          "values": null,
+          "label": "만 19~34세 (지자체 조례에 따라 다를 수 있음)",
+          "evidence": "만 19세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "사회복지시설 청년인턴으로 채용",
+          "evidence": "공공이 주도하여 청년들에게 실무경험을 제공하고 취업의지를 제고하기 위해 사회복지시설에 한시적으로 청년인턴 채용 지원"
+        }
+      ],
+      "notes": [
+        "신청기간(2026.5.1.~12.31.)은 조건이 아니라 모집기간이라 뺌"
+      ],
+      "offSourceConditions": []
+    },
+    {
+      "id": "yc-20260930005400113726",
+      "title": "청년 한부모 자립 지원(추가 아동 양육비 지원)",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 25,
+          "max": 34,
+          "values": null,
+          "label": "만 25~34세",
+          "evidence": "만 25세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "소득인정액 기준 중위소득 65% 이하",
+          "evidence": "기준 중위소득 65% 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "한부모가족의 18세 미만 아동 양육 (고교 재학 중이면 22세 미만)",
+          "evidence": "- 지원기준 : 소득인정액이 기준 중위소득 65% 이하인 25세 이상 34세 이하 한부모가족의 18세 미만 아동"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "한부모가족 아동양육비 신청 대상",
+          "evidence": "한부모가족 아동양육비 신청시 경제적 자립기반이 취약한 청년 한부모에 대한 추가 아동양육비 지원(월 10만원)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "가정위탁양육보조금 미수급",
+          "evidence": "- 아동복지법에 의한 가정위탁양육보조금을 받는 경우"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20261002005400213811",
+      "title": "청년농업인 영농정착 지원사업",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 40,
+          "values": null,
+          "label": "만 19~40세",
+          "evidence": "만 19세 ~ 만 40세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "건강보험료 기준 중위소득 140% 미만",
+          "evidence": "건강보험료 중위소득 140% 미만"
+        }
+      ],
+      "offSourceConditions": [
+        "농식품부 2026 기준 연령은 만 18세 이상 40세 미만",
+        "독립 영농경력 3년 이하 청년농업인 또는 영농 예정자"
+      ],
+      "notes": [
+        "주관기관 세종시, 대상지역은 '전국'으로 표기됨"
+      ]
+    },
+    {
+      "id": "yc-20261010005400113932",
+      "title": "유연근무 확대 등 일가정 양립 기업 환경 조성",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "사업주 대상 (근로자 개인 신청 아님)",
+          "evidence": "소속 근로자의 필요에 따라 시차출퇴근, 재택원격, 선택근무 등 유연근무 사용을 허용한 사업주를 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "소속 근로자에게 유연근무 허용",
+          "evidence": "소속 근로자의 필요에 따라 시차출퇴근, 재택원격, 선택근무 등 유연근무 사용을 허용한 사업주를 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "재택원격·시차출퇴근 1인당 월 4일 이상 활용",
+          "evidence": "- 재택원격, 육아기 시차출퇴근 1인당 월 20만원(4일 활용 이상)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "선택근무 일 1시간 이상, 월 합계 6시간 이상 단축",
+          "evidence": "- 선택근무 1인단 월 30만원(일 1시간이상 근로시간 단축, 월 총합계 6시간 이상 단축시)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "공공기관·지방공기업 등 아님",
+          "evidence": "\" ①「부패방지 및 국민권익위원회의 설치와 운영에 관한 법률」제2조제1호 가목에서 다목까지의 기관, 공공기관 및 지방공기업"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "임금체불 명단공개·상습체불 사업주 아님",
+          "evidence": "③3. 「근로기준법」 제43조의2에 따라 임금 등을 체불하여 명단이 공개 중이거나 같은 법 제43조의4에 따라 상습체불사업주로 정해진 사업주"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "중대산업재해 명단공표 사업주 아님",
+          "evidence": "④「산업안전보건법」제10조에 따라 중대 산업재해 발생 등으로 명단이 공표 중인 사업주\""
+        }
+      ],
+      "offSourceConditions": [
+        "우선지원대상기업 또는 중견기업",
+        "대상 근로자 주 소정근로시간 35~40시간"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261019005400214005",
+      "title": "2026 기후동행카드(청년할인 서비스)",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "만 19세 ~ 만 39세"
+        }
+      ],
+      "notes": [
+        "티머니카드&페이 청년 인증은 신청 절차라 조건에서 뺌",
+        "대상 지역은 '서울'로 표기됐지만 거주지 제한은 없음"
+      ],
+      "offSourceConditions": []
+    },
+    {
+      "id": "yc-20261021005400214166",
+      "title": "2026 서울형 강소기업 육성 지원",
+      "conditions": [
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "서울시 소재 중소기업 (기업 대상)",
+          "evidence": "청년 일자리창출 확대 및 일생활균형 조직문화, 복지혜택이 우수한 서울시 소재 중소기업 발굴"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 18,
+          "max": 39,
+          "values": null,
+          "label": "채용 청년 만 18~39세",
+          "evidence": "만 18세 ~ 만 39세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "청년을 정규직으로 채용",
+          "evidence": "청년 정규직 채용 및 12개월 만근 시 근무환경개선금 지급(기업당 3명, 최대 4,500만원)"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "채용 후 12개월 만근",
+          "evidence": "청년 정규직 채용 및 12개월 만근 후 신청 가능(기업별 상이)"
+        }
+      ],
+      "offSourceConditions": [
+        "채용 청년은 서울 거주자"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261021005400214207",
+      "title": "2026 청년과 어르신 주거공유(한지붕세대공감)",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울",
+          "evidence": "서울특별시 주택실 주택정책관"
+        },
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "student"
+          ],
+          "label": "대학(원)생",
+          "evidence": "어르신의 고립감을 해소하고 대학(원)생에게 주변 임대료보다 저렴하게 주거공간을 제공하여 주거비 부담 완화"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "주거공간을 제공하는 어르신과 매칭",
+          "evidence": "어르신-대학생 매칭 후 환경개선공사 시행"
+        }
+      ],
+      "offSourceConditions": [
+        "대학(원)생은 재학생 및 휴학생",
+        "어르신은 주택 소유 60세 이상"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261021005400214208",
+      "title": "2026 청년 월세 지원",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "서울특별시 주택실 주택정책관"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 19,
+          "max": 39,
+          "values": null,
+          "label": "만 19~39세",
+          "evidence": "만 19세 ~ 만 39세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "중위소득 150% 이하",
+          "evidence": "중위소득 150% 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "임차보증금 8,000만원 이하, 월세 60만원 이하",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "일반재산 1억 3천만원 이하, 자동차 2,500만원 미만",
+          "evidence": "(거주기준)보증금 8,000만원 이하, 월세 60만원 이하, (재산기준)일반재산 1억 3천만원 이하, 자동차 2,500만원 미만"
+        }
+      ],
+      "offSourceConditions": [
+        "중위소득은 정확히 48% 초과~150% 이하",
+        "무주택",
+        "기존 서울시·국토부·자치구 청년월세 수혜자 제외 (생애 1회)"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261021005400214210",
+      "title": "2026 가족돌봄청년을 위한 사회서비스 지원",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "서울특별시 복지실 복지기획관 복지정책과"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 9,
+          "max": 39,
+          "values": null,
+          "label": "만 9~39세",
+          "evidence": "만 9세 ~ 만 39세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "중위소득 150% 이하",
+          "evidence": "중위소득 150% 이하"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "장애·질병 등으로 도움이 필요한 가족을 돌보고 있음",
+          "evidence": "장애, 신체 및 정신의 질병 등으로 도움이 필요한 가족을 돌보고 있는 9세~39세 이하의 가족돌봄청년"
+        }
+      ],
+      "offSourceConditions": [
+        "기초생활수급자·차상위계층 제외",
+        "신청자와 돌봄대상 가족이 서울시 내 동일 세대 (예외 인정 기준 있음)",
+        "서울복지포털 가족돌봄정보 사전 등록"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261023005400214275",
+      "title": "2026 서울청년문화패스 지원",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "정책명: 2026 서울청년문화패스 지원"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 21,
+          "max": 23,
+          "values": null,
+          "label": "만 21~23세",
+          "evidence": "만 21세 ~ 만 23세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "기준 중위소득 150% 이하",
+          "evidence": "기준 중위소득 150% 이하"
+        }
+      ],
+      "offSourceConditions": [
+        "주민등록 또는 외국인등록 (외국인은 건강보험 가입 시)",
+        "연령 구간 내 1회(생애 1회) 지원"
+      ],
+      "notes": [
+        "2026.8월 개편으로 24세까지 확대됐다는 서울시 발표 있음 (원문은 21~23세)"
+      ]
+    },
+    {
+      "id": "yc-20261023005400214281",
+      "title": "2026 자립준비청년 자립수당 지원",
+      "conditions": [
+        {
+          "field": "region",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "서울"
+          ],
+          "label": "서울 거주",
+          "evidence": "서울특별시 여성가족실 아동담당관"
+        },
+        {
+          "field": "age",
+          "op": "range",
+          "min": 15,
+          "max": 24,
+          "values": null,
+          "label": "만 15~24세",
+          "evidence": "만 15세 ~ 만 24세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "아동복지시설·가정위탁 보호종료 (자립준비청년)",
+          "evidence": "자립준비청년의 건강하고 안정적인 자립 지원 추진"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "보호종료일 기준 과거 2년 이상 연속 보호",
+          "evidence": "보호종료일을 기준으로, 과거 2년 이상 연속하여 보호를 받은 자"
+        }
+      ],
+      "offSourceConditions": [
+        "만 18세 이후 만기·연장 보호종료, 보호종료 5년 이내"
+      ],
+      "notes": []
+    },
+    {
+      "id": "yc-20261023005400214330",
+      "title": "대학생 벤처동아리 육성 지원",
+      "conditions": [
+        {
+          "field": "status",
+          "op": "in",
+          "min": null,
+          "max": null,
+          "values": [
+            "student"
+          ],
+          "label": "대학 재학생",
+          "evidence": "도내 8개 대학 재학생"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "도내(전남광주) 8개 대학 소속",
+          "evidence": "도내 8개 대학 재학생"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "동아리 단위 신청 (사업계획서·운영계획서 제출)",
+          "evidence": "우수창업 아이템 사업화 지원(동아리)"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20261025005400214388",
+      "title": "K-Art 청년 창작자 지원",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": null,
+          "max": 39,
+          "values": null,
+          "label": "만 39세 이하 (1986.1.1. 이후 출생)",
+          "evidence": "- 만 39세이하(1986. 1. 1. 이후 출생) 순수예술 원천창작 예술가 개인에 창작지원금 900만원지급"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "순수예술 원천창작 예술가 개인",
+          "evidence": "- 만 39세이하(1986. 1. 1. 이후 출생) 순수예술 원천창작 예술가 개인에 창작지원금 900만원지급"
+        },
+        {
+          "field": "status",
+          "op": "not_in",
+          "min": null,
+          "max": null,
+          "values": [
+            "student"
+          ],
+          "label": "대학교 재학생·휴학생 아님",
+          "evidence": "대학교 재학생 및 휴학생"
+        }
+      ],
+      "offSourceConditions": [],
+      "notes": []
+    },
+    {
+      "id": "yc-20261025005400214392",
+      "title": "청년 자살시도자 치료비 지원",
+      "conditions": [
+        {
+          "field": "age",
+          "op": "range",
+          "min": 15,
+          "max": 34,
+          "values": null,
+          "label": "만 15~34세",
+          "evidence": "만 15세 ~ 만 34세"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "자살시도로 응급의료기관 내원",
+          "evidence": "전국 응급의료기관에 자살시도로 내원한 자에게 지역 정신건강복지센터 사례관리 서비스 및 자살 시도로 인한 신체 손상치료비, 입원·외래 치료비 지원"
+        },
+        {
+          "field": "other",
+          "op": "text",
+          "min": null,
+          "max": null,
+          "values": null,
+          "label": "거주지 기초정신건강복지센터 사례관리 서비스 동의",
+          "evidence": "본인 거주지의 기초정신건강복지센터 사례관리 서비스에 동의 한 자에 해당"
+        }
+      ],
+      "notes": [
+        "주관기관 전남광주, 대상지역은 '전국'으로 표기됨"
+      ],
+      "offSourceConditions": []
     }
   ]
 }
