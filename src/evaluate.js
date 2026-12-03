@@ -41,7 +41,12 @@ function sameCondition(a, b) {
   return ea.length > 0 && eb.length > 0 && (ea.includes(eb) || eb.includes(ea));
 }
 
-export function compareConditions(gold, pred) {
+// "지역: 전국"은 아무도 제외하지 않으므로 조건으로 세지 않는다
+const isNationwide = (c) => c.field === 'region' && c.op === 'in' && (c.values ?? []).map(normalizeRegion).every((v) => v === '전국');
+
+export function compareConditions(goldAll, predAll) {
+  const gold = goldAll.filter((c) => !isNationwide(c));
+  const pred = predAll.filter((c) => !isNationwide(c));
   const used = new Set();
   const missing = [];
   let matched = 0;
@@ -62,18 +67,25 @@ const AMOUNT_KEYS = ['monthly', 'lumpSum', 'durationMonths', 'matchRate', 'match
 
 export function compareFields(gold, pred) {
   const diffs = [];
-  if (gold.benefitType !== pred.benefitType) diffs.push(`benefitType ${gold.benefitType} ≠ ${pred.benefitType}`);
+  // 정답에 적힌 항목만 비교한다 (조건만 라벨링한 정답도 있다)
+  if ('benefitType' in gold && gold.benefitType !== pred.benefitType) {
+    diffs.push(`benefitType ${gold.benefitType} ≠ ${pred.benefitType}`);
+  }
   if ('includeInSimulation' in gold && gold.includeInSimulation !== pred.includeInSimulation) {
     diffs.push(`includeInSimulation ${gold.includeInSimulation} ≠ ${pred.includeInSimulation}`);
   }
-  for (const k of AMOUNT_KEYS) {
-    if ((gold.amount?.[k] ?? null) !== (pred.amount?.[k] ?? null)) {
-      diffs.push(`amount.${k} ${gold.amount?.[k] ?? null} ≠ ${pred.amount?.[k] ?? null}`);
+  if (gold.amount) {
+    for (const k of AMOUNT_KEYS) {
+      if ((gold.amount[k] ?? null) !== (pred.amount?.[k] ?? null)) {
+        diffs.push(`amount.${k} ${gold.amount[k] ?? null} ≠ ${pred.amount?.[k] ?? null}`);
+      }
     }
   }
-  for (const k of ['start', 'end', 'always']) {
-    if ((gold.period?.[k] ?? null) !== (pred.period?.[k] ?? null)) {
-      diffs.push(`period.${k} ${gold.period?.[k] ?? null} ≠ ${pred.period?.[k] ?? null}`);
+  if (gold.period) {
+    for (const k of ['start', 'end', 'always']) {
+      if ((gold.period[k] ?? null) !== (pred.period?.[k] ?? null)) {
+        diffs.push(`period.${k} ${gold.period[k] ?? null} ≠ ${pred.period?.[k] ?? null}`);
+      }
     }
   }
   return diffs;
