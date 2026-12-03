@@ -42,7 +42,6 @@ export function renderChart(box, { goal, base, withBenefits }) {
 
   root.append(
     svg('line', { class: 'goal', x1: PAD.left, x2: width - PAD.right, y1: y(goal), y2: y(goal) }),
-    svg('text', { class: 'goal-label', x: PAD.left + 4, y: y(goal) - 7 }, `목표 ${formatWon(goal)}`),
     svg('path', { class: 'line base', d: path(base.timeline) }),
     svg('path', { class: 'line plus', d: path(withBenefits.timeline) }),
   );

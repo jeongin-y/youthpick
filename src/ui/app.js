@@ -6,14 +6,22 @@
 import { el } from './dom.js';
 import { createSimulator } from './simulator.js';
 
-// scripts/demo.js 와 같은 순서: 실제 데이터가 있으면 그것을, 없으면 샘플을 쓴다.
+// 기본은 실제 수집 데이터. 주소 끝에 ?data=sample 을 붙이면 기준 데이터(가상 3개)로 본다.
+// 기준 데이터는 npm run demo 와 같은 숫자(50개월 → 36개월)가 나오는지 확인할 때 쓴다.
+const files = new URLSearchParams(location.search).get('data') === 'sample'
+  ? ['data/benefits.sample.json']
+  : ['data/benefits.json', 'data/benefits.sample.json'];
+
 async function loadBenefits() {
-  for (const file of ['data/benefits.json', 'data/benefits.sample.json']) {
+  for (const file of files) {
     try {
       const res = await fetch(file, { cache: 'no-cache' });
       if (!res.ok) continue;
       const { benefits } = await res.json();
-      if (Array.isArray(benefits)) return benefits;
+      if (!Array.isArray(benefits)) continue;
+      // 실제 데이터 파일에 테스트용 가상 혜택(sample-*)이 섞여 있으면 빼고 보여준다.
+      const real = benefits.filter((b) => !b.id.startsWith('sample-'));
+      return real.length ? real : benefits;
     } catch {
       // 다음 파일을 시도한다
     }

@@ -67,7 +67,6 @@ i.base{border-top:3px dashed var(--base)}
 .grid{stroke:#eeeef4}
 .tick{fill:var(--mute);font-size:11px}
 .goal{stroke:var(--ink);stroke-width:1}
-.goal-label{fill:var(--ink);font-size:12px;font-weight:700}
 .line{fill:none;stroke-width:2.5;stroke-linejoin:round}
 .line.plus{stroke:var(--brand)}
 .line.base{stroke:var(--base);stroke-dasharray:6 5}
@@ -97,3 +96,11 @@ th:first-child,td:first-child{text-align:left}
 
 .assume{margin-top:4px}
 .assume ul{padding-left:18px;font-size:13.5px;color:var(--sub)}
+
+details.more{margin-top:14px;font-size:14px}
+details.more>summary{padding:12px 4px;font-weight:700;color:var(--sub)}
+details.more>ul{padding-left:18px;color:var(--sub);font-size:13px}
+details.more>ul li{margin-top:6px}
+.caveat{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff7e0;color:#6b4a00;font-size:13.5px;font-weight:600}
+i.goal{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:1.5px solid var(--ink)}
+.chart-legend{flex-wrap:wrap}

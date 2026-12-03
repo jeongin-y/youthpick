@@ -61,19 +61,47 @@ export function judgeAll(benefits, profile) {
     .sort((a, b) => ORDER[a.judge.overall] - ORDER[b.judge.overall]);
 }
 
+// A의 데이터 계약: includeInSimulation=false 는 받는 돈이 아니라서 계산에 넣지 않는다.
+const EXCLUDE_TEXT = {
+  loan: '대출·보증이라 받는 돈이 아니에요',
+  wage: '일한 대가(급여)라 지원금으로 보지 않아요',
+  organization: '기업·기관이 받는 지원금이에요',
+  budget: '사업 전체 예산이라 개인 지원액이 아니에요',
+  no_amount: '돈으로 환산할 지원 금액이 없어요',
+};
+
+export const countsInSimulation = (benefit) => benefit.includeInSimulation !== false;
+
+/** 계산에서 빠진 이유. 계산에 들어가면 null */
+export function skipReason({ benefit, judge }) {
+  if (!countsInSimulation(benefit)) return EXCLUDE_TEXT[benefit.excludeReason] ?? '받는 돈으로 보기 어려워요';
+  if (judge.overall === 'ineligible') return '조건이 맞지 않아요';
+  return null;
+}
+
 /**
- * 미충족(❌) 혜택은 계산에서 빼고, 사용자가 끈 혜택(off)도 합산에서 뺀다.
+ * 계산에 넣는 혜택: 미충족(❌)이 아니고 받는 돈인 것. 사용자가 끈 혜택(off)은 합산에서도 뺀다.
  * @param {{goal:number, monthlySaving:number, judged:Array, off:Set<string>}} input
  */
 export function plan({ goal, monthlySaving, judged, off }) {
-  const usable = judged.filter((j) => j.judge.overall !== 'ineligible').map((j) => j.benefit);
+  const usable = judged.filter((j) => skipReason(j) === null).map((j) => j.benefit);
   const selected = usable.filter((b) => !off.has(b.id));
   const { baseMonths, each, assumptions } = compare({ goal, monthlySaving, benefits: usable });
   const base = simulate({ goal, monthlySaving });
   const withBenefits = simulate({ goal, monthlySaving, benefits: selected });
   const savedMonths =
     baseMonths != null && withBenefits.months != null ? baseMonths - withBenefits.months : null;
-  return { usable, selected, each, assumptions, base, withBenefits, savedMonths };
+
+  // 조건 확인이 안 된(❓) 혜택을 빼고 ✅ 혜택만 썼을 때. ❓가 섞여 있으면 결과가 부풀 수 있어서 따로 보여준다.
+  const overall = new Map(judged.map((j) => [j.benefit.id, j.judge.overall]));
+  const uncertain = selected.filter((b) => overall.get(b.id) === 'check');
+  const certainRun = simulate({ goal, monthlySaving, benefits: selected.filter((b) => overall.get(b.id) === 'eligible') });
+  const certain = {
+    uncertainCount: uncertain.length,
+    months: certainRun.months,
+    savedMonths: baseMonths != null && certainRun.months != null ? baseMonths - certainRun.months : null,
+  };
+  return { usable, selected, each, assumptions, base, withBenefits, savedMonths, certain };
 }
 
 export function amountLabel({ benefitType, amount: a }) {

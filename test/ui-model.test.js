@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { judgeCondition, MET, UNMET, UNKNOWN } from '../src/eligibility.js';
 import {
-  PERSONA_A, buildProfile, judgeAll, manToWon, periodStatus, plan, sourceLink,
+  PERSONA_A, buildProfile, judgeAll, manToWon, periodStatus, plan, skipReason, sourceLink,
 } from '../src/ui/model.js';
 
 const load = (file) => JSON.parse(readFileSync(file, 'utf8')).benefits;
@@ -51,4 +51,23 @@ test('원문 링크는 http(s) 또는 data/raw 파일만', () => {
   assert.equal(sourceLink({ applyUrl: 'javascript:alert(1)' }), null);
   assert.equal(sourceLink({ sourceFile: 'data/raw/../../.env' }), null);
   assert.equal(sourceLink({ sourceFile: 'data/raw/sample-rent.txt' }), 'data/raw/sample-rent.txt');
+});
+
+test('includeInSimulation=false(대출·급여 등)는 계산과 목록에서 빠지고 이유가 붙는다', () => {
+  const [rent] = load('data/benefits.sample.json').filter((b) => b.id === 'sample-rent');
+  const loan = { ...structuredClone(rent), id: 'loan', title: '대출', includeInSimulation: false, excludeReason: 'loan' };
+  const judged = judgeAll([rent, loan], buildProfile(PERSONA_A));
+  const r = plan({ goal: 10_000_000, monthlySaving: 200_000, judged, off: new Set() });
+  assert.deepEqual(r.usable.map((b) => b.id), ['sample-rent']);
+  assert.equal(r.withBenefits.months, 38);
+  assert.match(skipReason(judged.find((j) => j.benefit.id === 'loan')), /대출/);
+  assert.equal(skipReason(judged.find((j) => j.benefit.id === 'sample-rent')), null);
+});
+
+test('❓ 혜택이 섞이면 ✅ 혜택만 쓴 결과를 따로 계산한다', () => {
+  const r = planFor(PERSONA_A); // 기준 데이터: 월세 지원은 ✅, 적금은 ❓(근로소득 확인 필요)
+  assert.equal(r.certain.uncertainCount, 1);
+  assert.equal(r.certain.months, 38); // 월세 지원만: 50 → 38
+  assert.equal(r.certain.savedMonths, 12);
+  assert.equal(r.withBenefits.months, 36); // 전부 쓰면 기준 숫자(50 → 36)는 그대로
 });
