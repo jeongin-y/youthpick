@@ -21,6 +21,7 @@ AI가 붙인 근거 문장이 원문에 없으면 그 조건은 ❓로 처리합
 Node.js 22 이상, 외부 패키지 없음.
 
 ```bash
+npm start              # 화면 실행 → http://localhost:5173/app.html
 npm test              # 판별·시뮬레이션 테스트
 npm run demo          # 페르소나 A로 판별 + 시뮬레이션 출력 (샘플 데이터, 항상 50→36개월)
 npm run demo -- --real  # 같은 계산을 실제 수집 데이터(benefits.json)로
