@@ -5,6 +5,7 @@
 
 import { el } from './dom.js';
 import { createSimulator } from './simulator.js';
+import { mountCalendar } from '../calendar/view.js';
 
 // scripts/demo.js 와 같은 순서: 실제 데이터가 있으면 그것을, 없으면 샘플을 쓴다.
 async function loadBenefits() {
@@ -34,7 +35,8 @@ try {
 
   const simulator = createSimulator({ benefits, goTo: (n) => { location.hash = `step-${n}`; } });
 
-  // 캘린더 연결: 예) mountCalendar(document.getElementById('view-calendar'), { benefits });
+  // 캘린더 연결 (B)
+  mountCalendar(document.getElementById('view-calendar'), { benefits });
 
   const render = () => {
     const { view, step } = route();
