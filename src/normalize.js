@@ -80,5 +80,8 @@ export function normalizeBenefit(b) {
     amount.monthly = null;
     amount.lumpSum = null;
   }
-  return { ...b, amount, conditions: b.conditions.map(normalizeCondition) };
+  // 시뮬레이션 포함 여부와 제외 이유가 서로 맞게: 포함이면 이유 없음, 제외인데 이유가 없으면 no_amount
+  const includeInSimulation = b.includeInSimulation !== false;
+  const excludeReason = includeInSimulation ? null : (b.excludeReason ?? 'no_amount');
+  return { ...b, amount, includeInSimulation, excludeReason, conditions: b.conditions.map(normalizeCondition) };
 }

@@ -10,7 +10,20 @@ export const HOUSEHOLD_VALUES = ['independent', 'with_parents'];
 export const BENEFIT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['title', 'agency', 'category', 'benefitType', 'amount', 'conditions', 'period', 'summary', 'documents', 'applyUrl'],
+  required: [
+    'title',
+    'agency',
+    'category',
+    'benefitType',
+    'amount',
+    'includeInSimulation',
+    'excludeReason',
+    'conditions',
+    'period',
+    'summary',
+    'documents',
+    'applyUrl',
+  ],
   properties: {
     title: { type: 'string' },
     agency: { type: 'string', description: '주관 기관' },
@@ -32,6 +45,15 @@ export const BENEFIT_SCHEMA = {
         matchCapMonthly: num('월 기여금 상한(원). 없으면 null'),
         depositCapMonthly: num('월 납입 한도(원). 없으면 null'),
       },
+    },
+    includeInSimulation: {
+      type: 'boolean',
+      description: '청년 본인이 갚을 필요 없이 받거나 아끼는 돈이면 true. 대출·보증, 일한 대가인 급여, 기업·기관이 받는 지원금, 사업 예산이면 false',
+    },
+    excludeReason: {
+      type: ['string', 'null'],
+      enum: ['loan', 'wage', 'organization', 'budget', 'no_amount', null],
+      description: 'includeInSimulation=false인 이유. true면 null',
     },
     conditions: {
       type: 'array',
@@ -90,4 +112,11 @@ export const SYSTEM_PROMPT = `너는 한국 청년정책 공고를 구조화하�
 - evidence는 원문의 한 줄을 그대로 쓴다. 소제목을 앞에 붙이지 않는다.
 - label은 사용자에게 보여줄 구체적인 문구 (예: "만 19~34세", "서울 거주", "연소득 3,600만원 이하"). "나이", "소득" 같은 항목명만 쓰지 않는다.
 - amount.monthly는 매달 지급·절감되는 금액만. 기여금형(contribution)은 matchRate·상한으로 표현하고 monthly는 null.
-- evidence에는 원문 문장을 글자 그대로 복사한다. 바꿔 쓰지 않는다.`;
+- evidence에는 원문 문장을 글자 그대로 복사한다. 바꿔 쓰지 않는다.
+- includeInSimulation은 "이 혜택으로 청년이 목표 자산에 더 빨리 닿는가"로 판단한다. false인 경우와 excludeReason:
+  · loan: 대출·보증·융자. 대출 한도·보증 금액은 받는 돈이 아니다. (이자 지원처럼 갚지 않는 돈은 true)
+  · wage: 인턴·일자리 사업에서 일한 대가로 받는 급여·인건비.
+  · organization: 기업·기관·시설이 받는 지원금 (예: 청년을 채용한 기업에 주는 장려금).
+  · budget: 금액이 개인 지원액이 아니라 사업 전체 예산이다.
+  · no_amount: 교육·상담·프로그램 제공처럼 돈으로 환산할 지원 금액이 원문에 없다.
+  false여도 amount는 원문대로 채운다 (화면에 보여줄 수 있게).`;

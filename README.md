@@ -22,7 +22,8 @@ Node.js 22 이상, 외부 패키지 없음.
 
 ```bash
 npm test              # 판별·시뮬레이션 테스트
-npm run demo          # 페르소나 A로 판별 + 시뮬레이션 출력
+npm run demo          # 페르소나 A로 판별 + 시뮬레이션 출력 (샘플 데이터, 항상 50→36개월)
+npm run demo -- --real  # 같은 계산을 실제 수집 데이터(benefits.json)로
 npm run collect -- --inspect   # 온통청년 API 응답 필드 확인 (저장 안 함)
 npm run collect -- --limit 30  # 서울·전국 정책을 data/raw/yc-*.txt 로 저장
 npm run extract:dry   # 어떤 공고가 API로 처리될지 확인 (호출 없음)

@@ -63,6 +63,9 @@ const AMOUNT_KEYS = ['monthly', 'lumpSum', 'durationMonths', 'matchRate', 'match
 export function compareFields(gold, pred) {
   const diffs = [];
   if (gold.benefitType !== pred.benefitType) diffs.push(`benefitType ${gold.benefitType} ≠ ${pred.benefitType}`);
+  if ('includeInSimulation' in gold && gold.includeInSimulation !== pred.includeInSimulation) {
+    diffs.push(`includeInSimulation ${gold.includeInSimulation} ≠ ${pred.includeInSimulation}`);
+  }
   for (const k of AMOUNT_KEYS) {
     if ((gold.amount?.[k] ?? null) !== (pred.amount?.[k] ?? null)) {
       diffs.push(`amount.${k} ${gold.amount?.[k] ?? null} ≠ ${pred.amount?.[k] ?? null}`);

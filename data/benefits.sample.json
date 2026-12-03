@@ -8,6 +8,8 @@
       "category": "job",
       "benefitType": "cash",
       "amount": { "monthly": 500000, "lumpSum": null, "durationMonths": 6, "matchRate": null, "matchCapMonthly": null, "depositCapMonthly": null },
+      "includeInSimulation": true,
+      "excludeReason": null,
       "conditions": [
         { "field": "region", "op": "in", "min": null, "max": null, "values": ["서울"], "label": "서울 거주", "evidence": "서울특별시에 거주하는 만 19세 이상 34세 이하 미취업 청년" },
         { "field": "age", "op": "range", "min": 19, "max": 34, "values": null, "label": "만 19~34세", "evidence": "서울특별시에 거주하는 만 19세 이상 34세 이하 미취업 청년" },
@@ -27,6 +29,8 @@
       "category": "housing",
       "benefitType": "expense_reduction",
       "amount": { "monthly": 200000, "lumpSum": null, "durationMonths": 12, "matchRate": null, "matchCapMonthly": null, "depositCapMonthly": null },
+      "includeInSimulation": true,
+      "excludeReason": null,
       "conditions": [
         { "field": "region", "op": "in", "min": null, "max": null, "values": ["서울"], "label": "서울 거주", "evidence": "공고일 현재 서울특별시에 거주하는 만 19세 이상 34세 이하 청년" },
         { "field": "age", "op": "range", "min": 19, "max": 34, "values": null, "label": "만 19~34세", "evidence": "공고일 현재 서울특별시에 거주하는 만 19세 이상 34세 이하 청년" },
@@ -45,6 +49,8 @@
       "category": "savings",
       "benefitType": "contribution",
       "amount": { "monthly": null, "lumpSum": null, "durationMonths": 36, "matchRate": 0.06, "matchCapMonthly": 30000, "depositCapMonthly": 500000 },
+      "includeInSimulation": true,
+      "excludeReason": null,
       "conditions": [
         { "field": "age", "op": "range", "min": 19, "max": 34, "values": null, "label": "만 19~34세", "evidence": "만 19세 이상 34세 이하 청년" },
         { "field": "other", "op": "text", "min": null, "max": null, "values": null, "label": "근로·사업소득 있음", "evidence": "근로소득 또는 사업소득이 있는 자" },
