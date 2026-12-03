@@ -5,7 +5,7 @@ import { renderChart, renderTable } from './chart.js';
 import { el } from './dom.js';
 import {
   INCOME_BANDS, PERSONA_A, amountLabel, arrivalLabel, buildProfile, formatWon,
-  judgeAll, manToWon, periodStatus, plan, skipReason, sourceLink,
+  judgeAll, manToWon, periodStatus, plan, selectedIds, skipReason, sourceLink,
 } from './model.js';
 import { simulate } from '../simulate.js';
 
@@ -19,7 +19,7 @@ const STATUS_TEXT = { met: '충족', unmet: '미충족', unknown: '확인 필요
 export function createSimulator({ benefits, goTo }) {
   const $ = (id) => document.getElementById(id);
   const form = $('sim-form');
-  const off = new Set(); // 사용자가 끈 혜택 id
+  const overrides = new Map(); // 사용자가 직접 켜거나 끈 혜택: id → true/false
   let step = 1;
 
   $('income').append(...INCOME_BANDS.map((b) => el('option', { value: b.id }, b.label)));
@@ -103,12 +103,15 @@ export function createSimulator({ benefits, goTo }) {
   function renderResult() {
     const { goal, monthlySaving } = money();
     const judged = judgeAll(benefits, buildProfile(values()));
-    const result = plan({ goal, monthlySaving, judged, off });
+    const result = plan({ goal, monthlySaving, judged, on: selectedIds(judged, overrides) });
     const { base, withBenefits, savedMonths } = result;
+    const sure = judged.filter((j) => skipReason(j) === null && j.judge.overall === 'eligible');
 
     let headline;
     if (!result.usable.length) headline = '지금 조건에 맞는 혜택이 없어요';
-    else if (!result.selected.length) headline = '혜택을 켜서 비교해 보세요';
+    else if (!result.selected.length) {
+      headline = sure.length ? '혜택을 켜서 비교해 보세요' : '확실히 받을 수 있는 혜택이 아직 없어요';
+    }
     else if (withBenefits.months == null) headline = '50년 안에 닿기 어려워요';
     else if (base.months == null) headline = `혜택을 쓰면 ${withBenefits.months}개월 만에 닿아요`;
     else if (savedMonths > 0) headline = `${savedMonths}개월 더 빨리 닿아요`;
@@ -121,8 +124,14 @@ export function createSimulator({ benefits, goTo }) {
         + (withBenefits.months != null ? ` (${arrivalLabel(withBenefits.months)}쯤)` : '')),
     );
 
-    const { certain } = result;
+    const { certain, all } = result;
     $('goal-text').textContent = `목표 ${formatWon(goal)}`;
+    const unselectedUncertain = all.uncertainTotal - certain.uncertainCount;
+    if (unselectedUncertain > 0 && certain.uncertainCount === 0) {
+      $('headline').append(el('p', { class: 'caveat' },
+        `조건 확인이 필요한 혜택 ${all.uncertainTotal}개는 꺼 두었어요. `
+        + '받을 수 있는지 원문으로 확인한 혜택만 아래에서 켜 보세요.'));
+    }
     if (certain.uncertainCount > 0) {
       $('headline').append(el('p', { class: 'caveat' },
         `확인이 필요한 혜택 ${certain.uncertainCount}개가 포함된 결과예요. `
@@ -133,13 +142,14 @@ export function createSimulator({ benefits, goTo }) {
 
     const saved = new Map(result.each.map((e) => [e.id, e]));
     const counted = judged.filter((j) => skipReason(j) === null);
+    const on = selectedIds(judged, overrides);
     const skipped = judged.filter((j) => skipReason(j) !== null);
     $('skipped').replaceChildren(...(skipped.length ? [
       el('summary', {}, `계산에 넣지 않은 혜택 ${skipped.length}개`),
       el('ul', {}, skipped.map((j) => el('li', {}, el('strong', {}, j.benefit.title), ` · ${skipReason(j)}`))),
     ] : []));
     $('skipped').hidden = skipped.length === 0;
-    $('toggles').replaceChildren(...counted.map(({ benefit, judge }) => {
+    const toggleRow = ({ benefit, judge }) => {
       const usable = true;
       const one = saved.get(benefit.id);
       const period = periodStatus(benefit.period);
@@ -147,11 +157,10 @@ export function createSimulator({ benefits, goTo }) {
         : `이것만 쓰면 ${one.savedMonths}개월 단축`;
       const input = el('input', {
         type: 'checkbox', role: 'switch', 'data-id': benefit.id,
-        checked: !off.has(benefit.id),
+        checked: on.has(benefit.id),
       });
       input.addEventListener('change', () => {
-        if (input.checked) off.delete(benefit.id);
-        else off.add(benefit.id);
+        overrides.set(benefit.id, input.checked);
         renderResult();
         $('toggles').querySelector(`input[data-id="${CSS.escape(benefit.id)}"]`).focus();
       });
@@ -159,10 +168,16 @@ export function createSimulator({ benefits, goTo }) {
         el('span', {},
           el('strong', {}, benefit.title),
           el('small', {}, effect),
-          usable && judge.overall === 'check' && el('small', { class: 'warn' }, '❓ 확인이 필요한 조건이 있어요'),
+          usable && judge.overall === 'check' && el('small', { class: 'warn' }, '❓ 조건 확인이 필요해요. 받을 수 있다고 가정한 계산이에요.'),
           usable && period.closed && el('small', { class: 'warn' }, '이번 모집은 마감됐어요. 계산은 지금부터 받는다고 가정해서 실제와 다를 수 있어요.')),
         input);
-    }));
+    };
+    const group = (title, rows) => rows.length > 0 && [el('h3', { class: 'group' }, title), ...rows.map(toggleRow)];
+    $('toggles').replaceChildren(
+      ...(group(`확실히 받을 수 있어요 (${sure.length})`, sure) || []),
+      ...(group(`조건 확인이 필요해요 (${counted.length - sure.length}) · 기본으로 꺼 두었어요`,
+        counted.filter((j) => j.judge.overall === 'check')) || []),
+    );
 
     $('assumptions').replaceChildren(...result.assumptions.map((a) => el('li', {}, a)));
     renderTable($('table'), result);
@@ -194,7 +209,7 @@ export function createSimulator({ benefits, goTo }) {
   }
   $('persona').addEventListener('click', () => {
     for (const [name, value] of Object.entries(PERSONA_A)) form.elements[name].value = value;
-    off.clear();
+    overrides.clear();
     renderBase();
   });
 

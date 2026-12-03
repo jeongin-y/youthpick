@@ -27,7 +27,7 @@ export function simulate({ goal, monthlySaving, benefits = [], maxMonths = MAX_M
 
       if (b.benefitType === 'expense_reduction' || b.benefitType === 'cash') {
         if (active) balance += a.monthly ?? 0;
-        if (b.benefitType === 'cash' && m === 1) balance += a.lumpSum ?? 0;
+        if (m === 1) balance += a.lumpSum ?? 0; // 현금·지출감소형 모두 일시금은 첫 달에 반영
       }
 
       if (b.benefitType === 'contribution' && active) {

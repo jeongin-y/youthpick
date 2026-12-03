@@ -80,12 +80,26 @@ export function skipReason({ benefit, judge }) {
 }
 
 /**
- * 계산에 넣는 혜택: 미충족(❌)이 아니고 받는 돈인 것. 사용자가 끈 혜택(off)은 합산에서도 뺀다.
- * @param {{goal:number, monthlySaving:number, judged:Array, off:Set<string>}} input
+ * 기본으로 켜 두는 혜택: 조건이 모두 ✅ 인 것만. ❓ 가 있으면 받을 수 있는지 모르므로 꺼 둔다.
+ * 사용자가 직접 바꾼 값(overrides: id → true/false)이 있으면 그것이 우선한다.
  */
-export function plan({ goal, monthlySaving, judged, off }) {
+export function selectedIds(judged, overrides = new Map()) {
+  const on = new Set();
+  for (const j of judged) {
+    if (skipReason(j) !== null) continue;
+    const value = overrides.has(j.benefit.id) ? overrides.get(j.benefit.id) : j.judge.overall === 'eligible';
+    if (value) on.add(j.benefit.id);
+  }
+  return on;
+}
+
+/**
+ * 계산에 넣을 수 있는 혜택: 미충족(❌)이 아니고 받는 돈인 것. 그중 on 에 든 것만 합산한다.
+ * @param {{goal:number, monthlySaving:number, judged:Array, on:Set<string>}} input
+ */
+export function plan({ goal, monthlySaving, judged, on }) {
   const usable = judged.filter((j) => skipReason(j) === null).map((j) => j.benefit);
-  const selected = usable.filter((b) => !off.has(b.id));
+  const selected = usable.filter((b) => on.has(b.id));
   const { baseMonths, each, assumptions } = compare({ goal, monthlySaving, benefits: usable });
   const base = simulate({ goal, monthlySaving });
   const withBenefits = simulate({ goal, monthlySaving, benefits: selected });
@@ -101,7 +115,15 @@ export function plan({ goal, monthlySaving, judged, off }) {
     months: certainRun.months,
     savedMonths: baseMonths != null && certainRun.months != null ? baseMonths - certainRun.months : null,
   };
-  return { usable, selected, each, assumptions, base, withBenefits, savedMonths, certain };
+
+  // 확인이 필요한 혜택까지 전부 받는다고 가정한 경우 (꺼 둔 ❓ 혜택을 켜면 얼마나 달라지는지)
+  const allRun = simulate({ goal, monthlySaving, benefits: usable });
+  const all = {
+    uncertainTotal: usable.filter((b) => overall.get(b.id) === 'check').length,
+    months: allRun.months,
+    savedMonths: baseMonths != null && allRun.months != null ? baseMonths - allRun.months : null,
+  };
+  return { usable, selected, each, assumptions, base, withBenefits, savedMonths, certain, all };
 }
 
 export function amountLabel({ benefitType, amount: a }) {

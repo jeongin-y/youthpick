@@ -32,6 +32,13 @@ test('기여금은 월 상한(3만원)을 넘지 않는다', () => {
   assert.equal(r.timeline[35], 36_000_000 + 30_000 * 36);
 });
 
+test('지출감소형 일시금은 첫 달에 저축에 더해진다', () => {
+  const b = { id: 'x', benefitType: 'expense_reduction', amount: { monthly: null, lumpSum: 1_000_000, durationMonths: 12 } };
+  const r = simulate({ goal: 3_000_000, monthlySaving: 1_000_000, benefits: [b] });
+  assert.equal(r.timeline[0], 2_000_000); // 1개월째: 저축 100만 + 일시금 100만
+  assert.equal(r.months, 2);
+});
+
 test('compare: 혜택별 단축 개월 + 합산', () => {
   const r = compare({ goal: 10_000_000, monthlySaving: 200_000, benefits: [get('sample-rent'), get('sample-savings')] });
   assert.equal(r.baseMonths, 50);

@@ -3,25 +3,41 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { judgeCondition, MET, UNMET, UNKNOWN } from '../src/eligibility.js';
 import {
-  PERSONA_A, buildProfile, judgeAll, manToWon, periodStatus, plan, skipReason, sourceLink,
+  PERSONA_A, buildProfile, judgeAll, manToWon, periodStatus, plan, selectedIds, skipReason, sourceLink,
 } from '../src/ui/model.js';
 
 const load = (file) => JSON.parse(readFileSync(file, 'utf8')).benefits;
 
-function planFor(input, off = new Set()) {
-  const judged = judgeAll(load('data/benefits.sample.json'), buildProfile(input));
-  return plan({ goal: manToWon(input.goal), monthlySaving: manToWon(input.saving), judged, off });
+function planFor(input, overrides = new Map(), benefits = load('data/benefits.sample.json')) {
+  const judged = judgeAll(benefits, buildProfile(input));
+  return plan({
+    goal: manToWon(input.goal), monthlySaving: manToWon(input.saving), judged, on: selectedIds(judged, overrides),
+  });
 }
 
-test('화면의 페르소나 A는 demo와 같은 숫자: 50개월 → 36개월', () => {
+test('기본은 ✅ 혜택만 켠다: 페르소나 A는 50 → 38개월', () => {
   const r = planFor(PERSONA_A);
   assert.equal(r.base.months, 50);
+  assert.deepEqual(r.selected.map((b) => b.id), ['sample-rent']);
+  assert.equal(r.withBenefits.months, 38);
+});
+
+test('❓ 혜택까지 켜면 demo와 같은 숫자: 50 → 36개월 (14개월 단축)', () => {
+  const r = planFor(PERSONA_A, new Map([['sample-savings', true]]));
   assert.equal(r.withBenefits.months, 36);
   assert.equal(r.savedMonths, 14);
+  assert.equal(r.all.months, 36); // 꺼 둔 채로도 "모두 받으면"은 따로 계산된다
 });
 
 test('혜택을 모두 끄면 기본 도달 시점과 같다', () => {
-  const r = planFor(PERSONA_A, new Set(['sample-rent', 'sample-savings']));
+  const r = planFor(PERSONA_A, new Map([['sample-rent', false]]));
+  assert.equal(r.selected.length, 0);
+  assert.equal(r.withBenefits.months, r.base.months);
+});
+
+test('입력을 비우면 모든 혜택이 ❓라서 아무것도 켜지지 않는다 (결과가 부풀지 않는다)', () => {
+  const r = planFor({ goal: '1000', saving: '20', age: '', region: '', status: '', income: '', household: '' });
+  assert.equal(r.selected.length, 0);
   assert.equal(r.withBenefits.months, r.base.months);
 });
 
@@ -57,7 +73,7 @@ test('includeInSimulation=false(대출·급여 등)는 계산과 목록에서 �
   const [rent] = load('data/benefits.sample.json').filter((b) => b.id === 'sample-rent');
   const loan = { ...structuredClone(rent), id: 'loan', title: '대출', includeInSimulation: false, excludeReason: 'loan' };
   const judged = judgeAll([rent, loan], buildProfile(PERSONA_A));
-  const r = plan({ goal: 10_000_000, monthlySaving: 200_000, judged, off: new Set() });
+  const r = plan({ goal: 10_000_000, monthlySaving: 200_000, judged, on: selectedIds(judged) });
   assert.deepEqual(r.usable.map((b) => b.id), ['sample-rent']);
   assert.equal(r.withBenefits.months, 38);
   assert.match(skipReason(judged.find((j) => j.benefit.id === 'loan')), /대출/);
@@ -65,9 +81,11 @@ test('includeInSimulation=false(대출·급여 등)는 계산과 목록에서 �
 });
 
 test('❓ 혜택이 섞이면 ✅ 혜택만 쓴 결과를 따로 계산한다', () => {
-  const r = planFor(PERSONA_A); // 기준 데이터: 월세 지원은 ✅, 적금은 ❓(근로소득 확인 필요)
+  // 기준 데이터: 월세 지원은 ✅, 적금은 ❓(근로소득 확인 필요)
+  const r = planFor(PERSONA_A, new Map([['sample-savings', true]]));
   assert.equal(r.certain.uncertainCount, 1);
-  assert.equal(r.certain.months, 38); // 월세 지원만: 50 → 38
+  assert.equal(r.certain.months, 38); // ✅ 만(월세 지원): 50 → 38
   assert.equal(r.certain.savedMonths, 12);
-  assert.equal(r.withBenefits.months, 36); // 전부 쓰면 기준 숫자(50 → 36)는 그대로
+  assert.equal(r.withBenefits.months, 36); // ❓ 포함: 50 → 36
+  assert.equal(r.all.uncertainTotal, 1);
 });
