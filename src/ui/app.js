@@ -5,6 +5,7 @@
 
 import { el } from './dom.js';
 import { createSimulator } from './simulator.js';
+import { mountCalendar } from '../calendar/view.js';
 
 // 기본은 실제 수집 데이터. 주소 끝에 ?data=sample 을 붙이면 기준 데이터(가상 3개)로 본다.
 // 기준 데이터는 npm run demo 와 같은 숫자(50개월 → 36개월)가 나오는지 확인할 때 쓴다.
@@ -42,7 +43,8 @@ try {
 
   const simulator = createSimulator({ benefits, goTo: (n) => { location.hash = `step-${n}`; } });
 
-  // 캘린더 연결: 예) mountCalendar(document.getElementById('view-calendar'), { benefits });
+  // 캘린더 연결 (B)
+  mountCalendar(document.getElementById('view-calendar'), { benefits });
 
   const render = () => {
     const { view, step } = route();
