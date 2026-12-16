@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T18:48:09.062Z",
+  "updatedAt": "2026-12-16T09:24:39.850Z",
   "benefits": [
     {
       "id": "sample-jobseeker",
@@ -1735,7 +1735,7 @@
     {
       "id": "yc-20261019005400214005",
       "title": "2026 기후동행카드(청년할인 서비스)",
-      "agency": "교통정책과",
+      "agency": "서울특별시 교통실 교통기획관",
       "category": "transport",
       "benefitType": "expense_reduction",
       "amount": {
@@ -1760,16 +1760,6 @@
           "label": "서울 거주",
           "evidence": "대상 지역\n서울",
           "evidenceVerified": true
-        },
-        {
-          "field": "age",
-          "op": "range",
-          "min": 19,
-          "max": 39,
-          "values": null,
-          "label": "만 19~39세",
-          "evidence": "지원 대상 연령\n만 19세 ~ 만 39세",
-          "evidenceVerified": true
         }
       ],
       "period": {
@@ -1777,12 +1767,12 @@
         "end": null,
         "always": true
       },
-      "summary": "만 19~39세 서울 거주 청년은 티머니카드&페이 웹사이트에서 청년인증 후 할인권을 충전하면 기후동행카드 일반권 대비 매월 7,000원을 할인받습니다.",
+      "summary": "서울에 거주하는 청년에게 기후동행카드 구매 시 월 7천원 할인 혜택을 제공합니다. 티머니카드&페이 웹사이트에서 청년 인증 후 할인권을 충전하면 됩니다.",
       "documents": [],
       "applyUrl": "https://pay.tmoney.co.kr/",
       "sourceFile": "data/raw/yc-20261019005400214005.txt",
-      "sourceHash": "9510c11017be0341d6ef87866d237439f348f343f156968d6229bef1eb04b672",
-      "extractedAt": "2026-12-02T18:47:41.619Z",
+      "sourceHash": "4eefd4d690c651ceb3d0fd9d8f909b82b7b92fd45970e999db704a4d76fb14ee",
+      "extractedAt": "2026-12-16T09:24:39.844Z",
       "model": "gpt-4.1"
     },
     {
